@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F4E78" />
+  <title>2027大阪旅遊❤️</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { paper: '#F4F8FB', paperDark: '#E3ECF3', akacha: '#1F4E78', matcha: '#4A7C7E', mustard: '#C99E48', ink: '#1E2D3D', inkLight: '#53677A', indigoJp: '#2B6CB0', cream: '#FFFFFF' },
+          fontFamily: { cute: ['"Zen Maru Gothic"', '"Noto Sans TC"', 'sans-serif'], sans: ['"Noto Sans TC"', 'sans-serif'] },
+          boxShadow: { card: '0 8px 24px rgba(31, 78, 120, 0.08)', sticker: '0 3px 0 rgba(30, 45, 61, 0.14)', polaroid: '0 10px 24px rgba(31, 78, 120, 0.12)' }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { font-size: 17px; }
+    body { background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(232,242,249,0.85) 38%, rgba(213,228,240,0.9) 100%), #EEF4F9; color: #1E2D3D; font-family: "Noto Sans TC", sans-serif; padding-bottom: 6rem; }
+    h1, h2, h3, .font-cute { font-family: "Zen Maru Gothic", "Noto Sans TC", sans-serif; }
+    .scroll-bar-cute { scrollbar-width: thin; scrollbar-color: rgba(31,78,120,0.45) rgba(30,45,61,0.06); padding-bottom: 6px; }
+    .btn-cute { transition: transform 0.12s ease; }
+    .btn-cute:active { transform: translateY(2px); }
+    .polaroid { background: #FFF; padding: 10px 10px 16px; border-radius: 18px; border: 1.5px solid #D9E4EE; box-shadow: 0 10px 24px rgba(31,78,120,0.1); }
+    .route-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 700; background: rgba(31,78,120,0.12); color: #1F4E78; }
+    .tab-panel { animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    [contenteditable="true"]:hover { outline: 1px dashed rgba(31,78,120,0.5); border-radius: 8px; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <header class="sticky top-0 z-40 bg-[#F4F8FB]/95 backdrop-blur-md border-b border-akacha/15 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 pt-3 pb-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="appIconDisplay" contenteditable="true" class="w-11 h-11 rounded-2xl bg-akacha text-white flex items-center justify-center text-2xl shrink-0">🗻</div>
+          <div class="min-w-0">
+            <h1 id="appTitleDisplay" contenteditable="true" class="font-cute font-black text-xl sm:text-2xl truncate">2027大阪旅遊❤️</h1>
+            <div class="flex items-center gap-2 mt-0.5 flex-wrap">
+              <span id="appSubtitleDisplay" contenteditable="true" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-akacha/10 text-akacha">1/13–1/20・富士藍白慢旅</span>
+              <span id="saveStatusText" class="text-xs text-matcha font-medium"><i class="fa-solid fa-circle-check"></i> 已儲存在本機</span>
+            </div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 flex-wrap justify-end">
+          <button id="undoBtn" disabled title="返回上一步 (Ctrl+Z)" class="btn-cute px-2.5 py-2 rounded-2xl bg-cream text-ink border border-akacha/25 text-xs sm:text-sm font-bold disabled:opacity-40"><i class="fa-solid fa-rotate-left"></i><span class="hidden md:inline ml-1">復原</span><span id="undoCountBadge" class="ml-1 text-[11px]"></span></button>
+          <button id="openNavManageBtn" class="btn-cute px-3 py-2 rounded-2xl bg-cream text-ink border border-akacha/25 text-xs sm:text-sm font-bold"><i class="fa-solid fa-sliders"></i><span class="hidden sm:inline ml-1">管理列表</span></button>
+          <button id="openCustomFeatureBtn" class="btn-cute px-3 py-2 rounded-2xl bg-matcha text-white text-xs sm:text-sm font-bold"><i class="fa-solid fa-plus"></i><span class="ml-1">自訂功能</span></button>
+          <button id="openSyncModalBtn" class="btn-cute px-3 py-2 rounded-2xl bg-akacha text-white text-xs sm:text-sm font-bold"><i class="fa-solid fa-right-left"></i><span class="hidden sm:inline ml-1">同步／共編</span></button>
+        </div>
+      </div>
+      <nav id="navTabsBar" class="flex gap-2 overflow-x-auto scroll-bar-cute mt-3 select-none"></nav>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
+    <section id="tab-flight" class="tab-panel space-y-5">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h2 class="font-cute font-black text-xl">✈️ 來回航班資訊</h2>
+          <span id="flightBadge" contenteditable="true" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-paperDark text-akacha">TPE ↔ KIX・2成人</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="rounded-2xl bg-paper p-4 border border-dashed border-akacha/45">
+            <div id="flOutDate" contenteditable="true" class="text-sm font-bold text-akacha mb-1">去程 1/13</div>
+            <div class="flex items-center justify-between">
+              <div><div id="flOutDepTime" contenteditable="true" class="font-cute font-black text-2xl">07:00</div><div id="flOutDepPort" contenteditable="true" class="text-sm text-inkLight">TPE</div></div>
+              <i class="fa-solid fa-plane text-akacha text-lg"></i>
+              <div class="text-right"><div id="flOutArrTime" contenteditable="true" class="font-cute font-black text-2xl">10:25</div><div id="flOutArrPort" contenteditable="true" class="text-sm text-inkLight">KIX</div></div>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-paper p-4 border border-dashed border-matcha/50">
+            <div id="flRetDate" contenteditable="true" class="text-sm font-bold text-matcha mb-1">回程 1/20</div>
+            <div class="flex items-center justify-between">
+              <div><div id="flRetDepTime" contenteditable="true" class="font-cute font-black text-2xl">18:55</div><div id="flRetDepPort" contenteditable="true" class="text-sm text-inkLight">KIX</div></div>
+              <i class="fa-solid fa-plane fa-flip-horizontal text-matcha text-lg"></i>
+              <div class="text-right"><div id="flRetArrTime" contenteditable="true" class="font-cute font-black text-2xl">21:30</div><div id="flRetArrPort" contenteditable="true" class="text-sm text-inkLight">TPE</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card">
+        <h2 class="font-cute font-black text-xl mb-2">🏡 <span id="hotelName" contenteditable="true">住宿：FDS ZEAL（櫻川）</span></h2>
+        <p id="hotelAddr" contenteditable="true" class="text-base text-ink/90">2 Chome-9-23 Sakuragawa, Naniwa Ward, Osaka, 556-0022 日本</p>
+        <div class="flex flex-wrap gap-2 mt-3">
+          <button onclick="copyText(appData.hotel.addr, '已複製住宿地址！')" class="btn-cute px-3.5 py-2 rounded-xl bg-paper border border-akacha/25 text-sm font-bold">複製地址</button>
+          <a href="https://www.google.com/maps/search/?api=1&query=2+Chome-9-23+Sakuragawa,+Naniwa+Ward,+Osaka,+556-0022+Japan" target="_blank" rel="noopener" class="btn-cute px-3.5 py-2 rounded-xl bg-akacha text-white text-sm font-bold">開 Google 地圖</a>
+          <label class="btn-cute px-3.5 py-2 rounded-xl bg-matcha text-white text-sm font-bold cursor-pointer"><i class="fa-solid fa-image mr-1"></i>上傳憑證照<input type="file" accept="image/*" multiple onchange="handleVoucherUpload(event)" class="hidden" /></label>
+        </div>
+        <div id="voucherGallery" class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4"></div>
+      </div>
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card">
+        <h3 class="font-cute font-bold text-lg mb-2">📝 共用備忘錄</h3>
+        <textarea id="flightNotesInput" rows="3" class="w-full rounded-2xl bg-paper border border-akacha/20 p-3.5 text-base"></textarea>
+      </div>
+    </section>
+
+    <section id="tab-transit" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-4">
+        <h2 class="font-cute font-black text-xl">🚇 更新版詳細交通總覽</h2>
+        <div id="transitOverviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <section id="tab-itinerary" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-3 border border-akacha/15 shadow-card"><div id="dateTimeline" class="flex gap-2 overflow-x-auto scroll-bar-cute select-none"></div></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+        <div><h2 id="currentDayTitle" class="font-cute font-black text-xl">Day 1（1/13）</h2><div id="currentDaySubtitle" contenteditable="true" class="text-sm font-bold text-akacha mt-0.5"></div></div>
+        <button id="openAddItineraryBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-cute font-bold text-sm"><i class="fa-solid fa-plus mr-1"></i>新增行程</button>
+      </div>
+      <div class="bg-cream/95 rounded-3xl p-4 border border-akacha/15 shadow-card space-y-3">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-sm">
+          <div><label class="block font-bold text-inkLight mb-1">最高溫</label><input id="weatherHigh" type="number" class="w-full rounded-xl bg-paper border px-2.5 py-1.5 font-bold" /></div>
+          <div><label class="block font-bold text-inkLight mb-1">最低溫</label><input id="weatherLow" type="number" class="w-full rounded-xl bg-paper border px-2.5 py-1.5 font-bold" /></div>
+          <div><label class="block font-bold text-inkLight mb-1">天氣</label><select id="weatherCondition" class="w-full rounded-xl bg-paper border px-2 py-1.5 font-bold"><option value="sunny">☀️ 晴朗</option><option value="cloudy">⛅ 多雲</option><option value="windy">🌬️ 強風</option><option value="rain">🌧️ 下雨</option></select></div>
+          <div><label class="block font-bold text-inkLight mb-1">怕冷程度</label><select id="weatherColdPref" class="w-full rounded-xl bg-paper border px-2 py-1.5 font-bold"><option value="normal">適中</option><option value="sensitive">很怕冷</option><option value="hot">易流汗</option></select></div>
+          <div><label class="block font-bold text-inkLight mb-1">型態</label><select id="weatherTripType" class="w-full rounded-xl bg-paper border px-2 py-1.5 font-bold"><option value="mixed">室內外各半</option><option value="outdoor">戶外久走</option><option value="mall">百貨為主</option></select></div>
+        </div>
+        <div id="outfitAdviceBox" class="rounded-2xl bg-paper p-3.5 border border-akacha/15 text-sm"></div>
+      </div>
+      <div id="itineraryList" class="space-y-3.5"></div>
+    </section>
+
+    <section id="tab-tips" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-cute font-black text-xl">💡 注意事項（小提醒／小技巧）</h2>
+          <button id="openAddTipBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-cute font-bold text-sm"><i class="fa-solid fa-plus mr-1"></i>新增提醒</button>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setTipFilter('all')" id="tipFilter-all" class="px-3 py-1.5 rounded-full text-sm font-bold bg-akacha text-white">全部</button>
+          <button onclick="setTipFilter('high')" id="tipFilter-high" class="px-3 py-1.5 rounded-full text-sm font-bold bg-paper border">🔴 高重要</button>
+          <button onclick="setTipFilter('medium')" id="tipFilter-medium" class="px-3 py-1.5 rounded-full text-sm font-bold bg-paper border">🟡 中重要</button>
+          <button onclick="setTipFilter('low')" id="tipFilter-low" class="px-3 py-1.5 rounded-full text-sm font-bold bg-paper border">🟢 參考</button>
+        </div>
+        <div id="tipsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <section id="tab-steps" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-4">
+        <div class="flex items-center justify-between"><h2 class="font-cute font-black text-xl">🦶 每日步數記錄器</h2><div class="text-sm font-bold">目標 <input id="stepGoalInput" type="number" class="w-24 rounded-lg bg-paper border px-2 py-1 text-center" /> 步</div></div>
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-2xl bg-akacha text-white p-3"><div class="text-xs">總步數</div><div id="stepsTotal" class="font-cute font-black text-2xl">0</div></div>
+          <div class="rounded-2xl bg-paper p-3"><div class="text-xs text-inkLight">日均</div><div id="stepsAvg" class="font-cute font-black text-2xl text-indigoJp">0</div></div>
+          <div class="rounded-2xl bg-paper p-3"><div class="text-xs text-inkLight">距離</div><div id="stepsKm" class="font-cute font-black text-2xl text-matcha">0 km</div></div>
+        </div>
+        <div id="stepsList" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <section id="tab-taxfree" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-3">
+        <h2 class="font-cute font-black text-xl">🧾 新制退稅＆機場規定</h2>
+        <textarea id="taxNotesInput" rows="8" class="w-full rounded-2xl bg-paper border p-3.5 text-base"></textarea>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          <div><label class="block text-xs font-bold text-inkLight mb-1">含稅 JPY</label><input id="taxInputJpy" type="number" value="11000" class="w-full rounded-xl bg-paper border px-3 py-2 font-bold" /></div>
+          <div><label class="block text-xs font-bold text-inkLight mb-1">稅率 %</label><input id="taxRateInput" type="number" value="10" class="w-full rounded-xl bg-paper border px-3 py-2 font-bold" /></div>
+          <div class="rounded-2xl bg-paper p-3"><div class="text-xs text-inkLight">未稅參考</div><div id="taxBaseJpy" class="font-cute font-black text-xl text-indigoJp">¥ 10,000</div></div>
+          <div class="rounded-2xl bg-paper p-3"><div class="text-xs text-inkLight">約可退稅</div><div id="taxRefundJpy" class="font-cute font-black text-xl text-matcha">¥ 1,000</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-packing" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-3">
+        <div class="flex items-center justify-between"><h2 class="font-cute font-black text-xl">🧳 行李準備清單</h2><span id="packingPercent" class="font-cute font-black text-xl text-matcha">0%</span></div>
+        <div class="w-full h-3 bg-paperDark rounded-full overflow-hidden"><div id="packingProgressBar" class="h-full bg-matcha" style="width:0%"></div></div>
+        <div id="packingCountText" class="text-sm text-inkLight">已勾選 0 / 0 項</div>
+        <form id="packingForm" class="flex flex-col sm:flex-row gap-2">
+          <input id="packCategory" type="text" value="去國・隨身行李" class="rounded-xl bg-paper border px-3 py-2 text-sm font-bold sm:w-48" />
+          <input id="packItemInput" type="text" required placeholder="新增行李項目..." class="flex-1 rounded-xl bg-paper border px-3 py-2 text-sm" />
+          <label class="btn-cute px-3 py-2 rounded-xl bg-paper border text-sm font-bold cursor-pointer"><i class="fa-solid fa-image mr-1"></i><span id="packPhotoStatus">附圖</span><input id="packPhotoInput" type="file" accept="image/*" class="hidden" /></label>
+          <button type="submit" class="btn-cute px-4 py-2 rounded-xl bg-matcha text-white font-bold text-sm">新增</button>
+        </form>
+        <div id="packingList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <section id="tab-food" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card flex items-center justify-between">
+        <div><h2 class="font-cute font-black text-xl">🍜 美食必吃清單</h2><p id="foodProgressText" class="text-sm text-inkLight">已吃 0 / 0 家</p></div>
+        <button id="openAddFoodBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-bold text-sm">新增必吃</button>
+      </div>
+      <div id="foodList" class="space-y-3"></div>
+    </section>
+
+    <section id="tab-expense" class="tab-panel hidden space-y-4">
+      <div class="bg-cream/95 rounded-3xl p-5 border border-akacha/15 shadow-card space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="font-cute font-black text-xl">💰 記帳共編</h2><div class="text-sm font-bold">1 JPY = <input id="rateInput" type="number" step="0.001" class="w-24 rounded-lg bg-paper border px-2 py-1 text-center" /> TWD</div></div>
+        <form id="expenseForm" class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          <select id="expDate" class="rounded-xl bg-paper border px-3 py-2 text-sm"><option>1/13</option><option>1/14</option><option>1/15</option><option>1/16</option><option>1/17</option><option>1/18</option><option>1/19</option><option>1/20</option></select>
+          <input id="expItem" type="text" required placeholder="項目名稱" class="sm:col-span-2 rounded-xl bg-paper border px-3 py-2 text-sm" />
+          <div class="flex gap-1.5"><input id="expAmount" type="number" required placeholder="金額" class="w-full rounded-xl bg-paper border px-3 py-2 text-sm" /><select id="expCurrency" class="rounded-xl bg-paper border px-2 font-bold"><option value="JPY">¥</option><option value="TWD">NT$</option></select></div>
+          <label class="sm:col-span-2 btn-cute py-2 px-3 rounded-xl bg-paper border text-sm font-bold cursor-pointer flex items-center justify-center gap-2"><i class="fa-solid fa-image"></i><span id="expPhotoStatus">上傳收據／商品照</span><input id="expPhotoInput" type="file" accept="image/*" class="hidden" /></label>
+          <button type="submit" class="sm:col-span-2 btn-cute py-2 rounded-xl bg-akacha text-white font-bold text-sm">加入記帳</button>
+        </form>
+        <div id="expenseTotals" class="text-base font-bold text-indigoJp"></div>
+        <div id="expenseList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <section id="tab-checkin" class="tab-panel hidden space-y-4">
+      <div class="flex items-center justify-between"><h2 class="font-cute font-black text-xl">📸 拍立得打卡牆</h2><button id="openAddCheckinBtn" class="btn-cute px-4 py-2 rounded-2xl bg-akacha text-white font-bold text-sm">新增打卡點</button></div>
+      <div id="checkinGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <div id="customPanelsContainer"></div>
+  </main>
+
+  <!-- 彈窗群 -->
+  <div id="photoPreviewModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 p-4" onclick="closeModal('photoPreviewModal')">
+    <img id="photoPreviewImg" src="" class="max-w-3xl w-full max-h-[85vh] object-contain rounded-2xl" onclick="event.stopPropagation()" />
+  </div>
+  <div id="navManageModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-lg p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">管理上方功能列表</h3><button onclick="closeModal('navManageModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="navManageList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+      <button onclick="closeModal('navManageModal')" class="btn-cute w-full py-2.5 rounded-2xl bg-akacha text-white font-bold text-sm">完成</button>
+    </div>
+  </div>
+  <div id="customFeatureModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">新增自訂功能列表</h3><button onclick="closeModal('customFeatureModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="customFeatureForm" class="space-y-2.5">
+        <div class="grid grid-cols-3 gap-2"><input id="cfIcon" type="text" value="📌" maxlength="4" class="rounded-xl bg-white border px-3 py-2 text-center text-lg" /><input id="cfTitle" type="text" required placeholder="功能名稱" class="col-span-2 rounded-xl bg-white border px-3 py-2 text-sm" /></div>
+        <textarea id="cfDesc" rows="2" placeholder="說明或備忘內容..." class="w-full rounded-xl bg-white border px-3 py-2 text-sm"></textarea>
+        <input id="cfUrl" type="url" placeholder="連結備註（選填，https://...）" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <div class="flex items-center gap-2"><label class="btn-cute px-3 py-2 rounded-xl bg-white border text-sm font-bold cursor-pointer"><i class="fa-solid fa-image mr-1"></i>上傳封面圖<input id="cfPhotoInput" type="file" accept="image/*" class="hidden" /></label><span id="cfPhotoStatus" class="text-xs text-inkLight">未選圖</span></div>
+        <button type="submit" class="btn-cute w-full py-2.5 rounded-2xl bg-matcha text-white font-bold text-sm">建立</button>
+      </form>
+    </div>
+  </div>
+  <div id="tipModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">新增／編輯注意事項</h3><button onclick="closeModal('tipModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="tipForm" class="space-y-2.5">
+        <input type="hidden" id="tipEditId" />
+        <div class="grid grid-cols-2 gap-2"><select id="tipPriority" class="rounded-xl bg-white border px-3 py-2 text-sm font-bold"><option value="high">🔴 高重要</option><option value="medium">🟡 中重要</option><option value="low">🟢 參考</option></select><input id="tipCategory" type="text" value="小提醒" class="rounded-xl bg-white border px-3 py-2 text-sm" /></div>
+        <input id="tipTitle" type="text" required placeholder="提醒標題" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <textarea id="tipContent" rows="3" required placeholder="詳細內容..." class="w-full rounded-xl bg-white border px-3 py-2 text-sm"></textarea>
+        <input id="tipUrl" type="url" placeholder="來源連結（選填）" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <div class="flex items-center gap-2"><label class="btn-cute px-3 py-2 rounded-xl bg-white border text-sm font-bold cursor-pointer"><i class="fa-solid fa-image mr-1"></i>上傳圖片<input id="tipPhotoInput" type="file" accept="image/*" class="hidden" /></label><span id="tipPhotoStatus" class="text-xs text-inkLight">未選圖</span></div>
+        <button type="submit" class="btn-cute w-full py-2.5 rounded-2xl bg-akacha text-white font-bold text-sm">儲存提醒</button>
+      </form>
+    </div>
+  </div>
+  <div id="itineraryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">新增／編輯行程</h3><button onclick="closeModal('itineraryModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="itineraryForm" class="space-y-2.5">
+        <input type="hidden" id="itEditId" />
+        <div class="grid grid-cols-2 gap-2"><select id="itDate" class="rounded-xl bg-white border px-3 py-2 text-sm"><option>1/13</option><option>1/14</option><option>1/15</option><option>1/16</option><option>1/17</option><option>1/18</option><option>1/19</option><option>1/20</option></select><input id="itTime" type="text" required placeholder="13:30 – 16:00" class="rounded-xl bg-white border px-3 py-2 text-sm" /></div>
+        <input id="itTransport" type="text" required placeholder="交通徽章" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <input id="itRoute" type="text" placeholder="路線＆上下車站" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <input id="itTitle" type="text" required placeholder="景點／活動標題" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <textarea id="itNote" rows="2" placeholder="備註..." class="w-full rounded-xl bg-white border px-3 py-2 text-sm"></textarea>
+        <div class="flex items-center gap-2"><label class="btn-cute px-3 py-2 rounded-xl bg-white border text-sm font-bold cursor-pointer"><i class="fa-solid fa-image mr-1"></i>上傳圖片<input id="itPhotoInput" type="file" accept="image/*" class="hidden" /></label><span id="itPhotoStatus" class="text-xs text-inkLight">未選圖</span></div>
+        <button type="submit" class="btn-cute w-full py-2.5 rounded-2xl bg-akacha text-white font-bold text-sm">儲存行程</button>
+      </form>
+    </div>
+  </div>
+  <div id="foodModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">新增美食必吃</h3><button onclick="closeModal('foodModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="foodForm" class="space-y-2.5">
+        <input type="hidden" id="foodEditId" />
+        <input id="foodName" type="text" required placeholder="店名" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <div class="grid grid-cols-2 gap-2"><select id="foodDate" class="rounded-xl bg-white border px-3 py-2 text-sm"><option>1/13</option><option>1/14</option><option>1/15</option><option>1/16</option><option>1/17</option><option>1/18</option><option>1/19</option><option>1/20</option></select><input id="foodArea" type="text" placeholder="區域" class="rounded-xl bg-white border px-3 py-2 text-sm" /></div>
+        <textarea id="foodNote" rows="2" placeholder="必點品項..." class="w-full rounded-xl bg-white border px-3 py-2 text-sm"></textarea>
+        <input id="foodUrl" type="url" placeholder="參考連結（選填）" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <div class="flex items-center gap-2"><label class="btn-cute px-3 py-2 rounded-xl bg-white border text-sm font-bold cursor-pointer"><i class="fa-solid fa-image mr-1"></i>上傳美食照<input id="foodPhotoInput" type="file" accept="image/*" class="hidden" /></label><span id="foodPhotoStatus" class="text-xs text-inkLight">未選圖</span></div>
+        <button type="submit" class="btn-cute w-full py-2.5 rounded-2xl bg-akacha text-white font-bold text-sm">儲存美食</button>
+      </form>
+    </div>
+  </div>
+  <div id="checkinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">新增打卡點</h3><button onclick="closeModal('checkinModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="checkinForm" class="space-y-2.5">
+        <input id="ckPhotoInput" type="file" accept="image/*" class="w-full text-sm" />
+        <input id="ckTitle" type="text" required placeholder="景點名稱" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <input id="ckNote" type="text" placeholder="備註" class="w-full rounded-xl bg-white border px-3 py-2 text-sm" />
+        <button type="submit" class="btn-cute w-full py-2.5 rounded-2xl bg-akacha text-white font-bold text-sm">張貼</button>
+      </form>
+    </div>
+  </div>
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/45 p-4">
+    <div class="bg-paper rounded-3xl w-full max-w-md p-5 border border-akacha/25 space-y-3">
+      <div class="flex items-center justify-between"><h3 class="font-cute font-black text-xl">同步／共編</h3><button onclick="closeModal('syncModal')" class="w-8 h-8 rounded-full bg-white border"><i class="fa-solid fa-xmark"></i></button></div>
+      <button id="generateSyncCodeBtn" class="btn-cute w-full py-2.5 rounded-xl bg-akacha text-white font-bold text-sm">產生同步碼（不含照片）</button>
+      <textarea id="syncCodeInput" rows="3" placeholder="貼上同步碼..." class="w-full rounded-xl bg-white border p-2 text-xs font-mono"></textarea>
+      <button id="importSyncCodeBtn" class="btn-cute w-full py-2.5 rounded-xl bg-matcha text-white font-bold text-sm">匯入同步碼</button>
+      <button id="resetDefaultBtn" class="btn-cute w-full py-2 rounded-xl bg-akacha/10 text-akacha text-xs font-bold">重設為預設資料</button>
+    </div>
+  </div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white text-sm font-bold px-4 py-2.5 rounded-full shadow-lg"></div>
+
+  <script>
+    const STORAGE_KEY = "osaka_2027_handbook_fuji_v11";
+    const MAX_UNDO = 15;
+    const DATES = ["1/13", "1/14", "1/15", "1/16", "1/17", "1/18", "1/19", "1/20"];
+    const BUILTIN_TABS = [
+      { id: "flight", icon: "✈️", label: "航班住宿" },
+      { id: "transit", icon: "🚇", label: "交通總覽" },
+      { id: "itinerary", icon: "🗓️", label: "每日行程" },
+      { id: "tips", icon: "💡", label: "注意事項" },
+      { id: "steps", icon: "🦶", label: "步數記錄" },
+      { id: "taxfree", icon: "🧾", label: "新制退稅" },
+      { id: "packing", icon: "🧳", label: "行李清單" },
+      { id: "food", icon: "🍜", label: "美食必吃" },
+      { id: "expense", icon: "💰", label: "記帳共編" },
+      { id: "checkin", icon: "📸", label: "打卡牆" }
+    ];
+    const DAY_META = {
+      "1/13": { dayNum: "Day 1", week: "三", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } },
+      "1/14": { dayNum: "Day 2", week: "四", weather: { high: 9, low: 1, condition: "sunny", coldPref: "normal", tripType: "outdoor" } },
+      "1/15": { dayNum: "Day 3", week: "五", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } },
+      "1/16": { dayNum: "Day 4", week: "六", weather: { high: 9, low: 2, condition: "sunny", coldPref: "normal", tripType: "outdoor" } },
+      "1/17": { dayNum: "Day 5", week: "日", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } },
+      "1/18": { dayNum: "Day 6", week: "一", weather: { high: 10, low: 4, condition: "sunny", coldPref: "normal", tripType: "mall" } },
+      "1/19": { dayNum: "Day 7", week: "二", weather: { high: 7, low: 0, condition: "windy", coldPref: "normal", tripType: "outdoor" } },
+      "1/20": { dayNum: "Day 8", week: "三", weather: { high: 10, low: 3, condition: "cloudy", coldPref: "normal", tripType: "mixed" } }
+    };
+    const TRANSIT_DETAILS = {
+      "1/13": "KIX → 南海 Rapi:t 特急 → 南海難波 → 櫻川；市區心齋橋／道頓堀步行。",
+      "1/14": "櫻川→難波→淀屋橋（京阪特急）→ 祇園四條；金閣寺搭巴士；伏見稻荷搭 JR/京阪。",
+      "1/15": "千日前線→谷町九丁目→大阪城；下午心齋橋／南船場／美國村步行。",
+      "1/16": "難波搭近鐵奈良線快速急行 → 近鐵奈良；晚間難波公園／CITY。",
+      "1/17": "櫻川／難波步行或千日前線→日本橋；黑門市場、八阪神社、電電街步行。",
+      "1/18": "千日前／堺筋線→通天閣・新世界；御堂筋線回心齋橋。",
+      "1/19": "御堂筋線→千里中央→阪急巴士 29 號往勝尾寺；回程→梅田百貨群。",
+      "1/20": "櫻川→南海難波寄行李 → Rapi:t 特急 → KIX。"
+    };
+    const THREAD_SECTIONS = [
+      {
+        id: "threads-guide", icon: "🧭", title: "日本旅遊攻略", desc: "入境、退稅防盜刷、穿衣與 27 款 App 整理",
+        items: [
+          { title: "京都五次整理攻略（@xixiinjapan2）", note: "交通、住宿、景點玩法、三日行程；清水寺、伏見稻荷、嵐山避開人潮技巧；遊客優惠券可與退稅疊加。", url: "https://www.threads.com/@xixiinjapan2/post/Dhmlp5iGSho" },
+          { title: "關西五天懶人行程（@yeizi9826）", note: "大阪市區、大阪城與通天閣、環球影城、奈良、京都。", url: "https://www.threads.com/@yeizi9826/post/DhWv3LzD0Yn" },
+          { title: "2026 日本入境全攻略（@qinger425）", note: "Visit Japan Web 提前填寫、台灣護照免簽、入境問題填寫、遊客優惠券與退稅。", url: "https://www.threads.com/@qinger425/post/DhWxjQhHxrL" },
+          { title: "日本退稅後信用卡被盜刷經驗（@yishing_8825）", note: "作者在北海道使用信用卡退稅後疑似被盜刷，建議能選現金退稅就選現金；並整理停卡、爭議款與聯絡 Apple 的處理方式。", url: "https://www.threads.com/@yishing_8825/post/DhnLKZEIJlD" },
+          { title: "日本自由行 27 款 App（@airi18.12）", note: "作者精選常去日本使用的 27 款 App，細節在圖片中。", url: "https://www.threads.com/@airi18.12/post/DhX61OEGAPK" },
+          { title: "日本旅遊檢查清單（@travel_susanna_）", note: "必填資料、人身安全、實用 App、便利小物；留言另有行李清單與自由行注意事項。", url: "https://www.threads.com/@travel_susanna_/post/DhfZcrmGHHB" },
+          { title: "冬天去東京、大阪穿衣建議（@thyfox6）", note: "室外寒冷，但電車與百貨公司暖氣強，超厚高領毛衣與極暖發熱衣容易悶熱。", url: "https://www.threads.com/@thyfox6/post/DhhMYNwI3mZ" },
+          { title: "日本景點票價、預約與購物優惠券（@wang.wang998）", note: "景點票價與預約整理，附唐吉訶德、Bic Camera、杉藥局等電子折扣券資訊。", url: "https://www.threads.com/@wang.wang998/post/DhX1-INEtdQ" }
+        ]
+      },
+      {
+        id: "threads-shopping", icon: "🛍️", title: "購物優惠", desc: "商場樓層、深夜營業、退稅價差與優惠券",
+        items: [
+          { title: "天王寺四大商場購物指南（@spirit.vision.studio）", note: "MIO、近鐵百貨、Hoop、Q's Mall 各樓層適合買的東西。", url: "https://www.threads.com/@spirit.vision.studio/post/DhnxksfEfao" },
+          { title: "大阪唐吉訶德深夜營業店家（@shuxin322）", note: "道頓堀、御堂筋、梅田本店 24 小時；千日前店至凌晨 4 點，新世界 MEGA 店至凌晨 5 點；貼文提到滿額折扣券與退稅。", url: "https://www.threads.com/@shuxin322/post/DhWqdkCiPGx" },
+          { title: "大阪 GU 外套退稅價（@chi.0129）", note: "台灣約 990 元的外套，在大阪退稅後約 550 元。", url: "https://www.threads.com/@chi.0129/post/DhXTWRTo7vd" },
+          { title: "UNIQLO 購物貼文（@yc8862026）", note: "原貼文文字僅提到去 UNIQLO 購物，商品細節在圖片中。", url: "https://www.threads.com/@yc8862026/post/DhdelkeE4dW" },
+          { title: "東京比台灣便宜的購物清單（@roolez553）", note: "UNIQLO／GU、鬼塚虎、始祖鳥、PORTER、LV、合利他命 EX Plus；並提醒退稅新制與百貨手續費。", url: "https://www.threads.com/@roolez553/post/DhXZ4H6GHy2" },
+          { title: "大阪購物價差討論（@bat.12453990）", note: "討論大阪與台灣價差最大的藥妝、精品與伴手禮；留言內容未包含在此整理中。", url: "https://www.threads.com/@bat.12453990/post/DhSxH3tH6Pr" },
+          { title: "大阪自由行優惠券整理（@jiajia14740）", note: "遊客專屬優惠券結帳掃碼使用，截圖不能用，可與退稅疊加；退稅需保留護照登記與收據。", url: "https://www.threads.com/@jiajia14740/post/DhZX6qKk5gn" }
+        ]
+      },
+      {
+        id: "threads-food", icon: "🍽️", title: "其他美食", desc: "京都逛店、高雄主食與關西美食參考",
+        items: [
+          { title: "京都逛店指南（@jjjjj__ot）", note: "作者整理京都必逛店家，完整清單需留言索取；內容也有英文版。", url: "https://www.threads.com/@jjjjj__ot/post/Dguq0Lmo431" },
+          { title: "高雄好吃主食整理（@whxhwyx）", note: "高雄主食推薦，店家細節主要在圖片或留言中。", url: "https://www.threads.com/@whxhwyx/post/DgovAIBGBx4" },
+          { title: "大阪與神戶最喜歡的 10 樣美食（@yunaa_0.0）", note: "神戶牛燒肉、梅田章魚燒、壽喜燒、環球影城食物、甜點、牛舌、拉麵等。", url: "https://www.threads.com/@yunaa_0.0/post/DhWq0-ykxZ7" }
+        ]
+      },
+      {
+        id: "threads-route", icon: "🗺️", title: "大阪行程與交通", desc: "轉乘圖鑑、機場票價與多日懶人行程",
+        items: [
+          { title: "大阪三天兩夜懶人攻略（@liuyuanyuan5566）", note: "第 1 天心齋橋、道頓堀、黑門市場、通天閣；第 2 天大阪城、歷史博物館、梅田夜景；第 3 天環球影城。住宿建議梅田或心齋橋。", url: "https://www.threads.com/@liuyuanyuan5566/post/DhXYfo3Gfgn" },
+          { title: "大阪五天四夜自由行筆記（@roolez553）", note: "關西機場、難波心齋橋、道頓堀、環球影城、大阪城、木津市場、梅田、奈良、通天閣、阿倍野、臨空城 Outlet。", url: "https://www.threads.com/@roolez553/post/DhWt8jmmHqb" },
+          { title: "大阪轉乘圖鑑（@zhaozhaozhang68）", note: "梅田、心齋橋、難波、大阪城、天王寺、住吉大社與上本町轉乘。", url: "https://www.threads.com/@zhaozhaozhang68/post/DhW-CEUmVO7" },
+          { title: "關西機場票價選擇（@feifeideffd）", note: "售票機出現 970 日圓與 1,840 日圓起兩種價格，選擇取決於目的地。", url: "https://www.threads.com/@feifeideffd/post/DhmIgZXiHmO" },
+          { title: "阪急到梅田轉 JR 經驗（@2026simple_living）", note: "第一次搭阪急到梅田，跟著人潮走便找到 JR。", url: "https://www.threads.com/@2026simple_living/post/DhXqQS4mHX6" },
+          { title: "大阪四次旅遊攻略與必備 App（@linll665344）", note: "景點、行程、交通、美食與必備 App，特別提到 12 月至 2 月前往的旅客。", url: "https://www.threads.com/@linll665344/post/DhfxDwbH_zv" }
+        ]
+      }
+    ];
+
+    const USER_SYNC_B64 = `eyJhcHBNZXRhIjp7Imljb24iOiLwn5e7IiwidGl0bGUiOiIyMDI35aSn6Ziq5peF6YGK4p2k77iPIiwic3VidGl0bGUiOiIxLzEz4oCTMS8yMOODu+WvjOWjq+iXjeeZveaFouaXhSJ9LCJmbGlnaHQiOnsiYmFkZ2UiOiJUUEUg4oaUIEtJWOODuzLmiJDkuroiLCJvdXREYXRlIjoi5Y6756iLIDEvMTMiLCJvdXREZXBUaW1lIjoiMDc6MDAiLCJvdXREZXBQb3J0IjoiVFBFIiwib3V0QXJyVGltZSI6IjEwOjI1Iiwib3V0QXJyUG9ydCI6IktJWCIsInJldERhdGUiOiLlm57nqIsgMS8yMCIsInJldERlcFRpbWUiOiIxODo1NSIsInJldERlcFBvcnQiOiJLSVgiLCJyZXRBcnJUaW1lIjoiMjE6MzAiLCJyZXRBcnJQb3J0IjoiVFBFIn0sImhvdGVsIjp7Im5hbWUiOiLkvY/lrr/vvJpGRFMgWkVBTO+8iOaru+W3ne+8iSIsImFkZHIiOiIyIENob21lLTktMjMgU2FrdXJhZ2F3YSwgTmFuaXdhIFdhcmQsIE9zYWthLCA1NTYtMDAyMiDml6XmnKwiLCJ2b3VjaGVycyI6W119LCJ0YWJPcmRlciI6WyJmbGlnaHQiLCJ0aXBzIiwidGF4ZnJlZSIsInRyYW5zaXQiLCJpdGluZXJhcnkiLCJmb29kIiwicGFja2luZyIsImV4cGVuc2UiLCJzdGVwcyIsImNoZWNraW4iXSwidGFiT3ZlcnJpZGVzIjp7InRheGZyZWUiOnsibGFiZWwiOiLmlrDliLbpgIDnqIUifX0sImhpZGRlblRhYnMiOlsic3RlcHMiLCJjaGVja2luIl0sImRheVRpdGxlcyI6eyIxLzEzIjoi5oq16YGU5pS+6KGM5p2O77yL5b+D6b2L5qmL77yP6YGT6aCT5aCA5pqW6Lqr77yI5pep5pS25bel77yJIiwiMS8xNCI6IuS6rOmDvee2k+WFuOi3r+e3mu+8iOmHkemWo+WvuiDihpIg5LyP6KaL56i76I23IOKGkiDmuIXmsLTlr7rvvIkiLCIxLzE1Ijoi5aSn6Ziq5Z+O5aSp5a6I6ZajIOKGkiDlv4PpvYvmqYvvvI/ljZfoiLnloLTvvI/nvo7lnIvmnZHvvIblpKfkuLgiLCIxLzE2Ijoi5aWI6Imv5oWi6LWwIOKGkiDmmZrkuIrpm6Pms6LlhazlnJLvvI9DSVRZIiwiMS8xNyI6Ium7kemWgOW4guWgtO+8i+WFq+mYquelnuekviDihpIg5pel5pys5qmL6Zu76Zu76KGX5oyW5a+2IiwiMS8xOCI6IumAmuWkqemWo++8j+aWsOS4lueVjCDihpIg5b+D6b2L5qmL6ZuG5Lit6YCA56iF5o6h6LK3IiwiMS8xOSI6IuWLneWwvuWvuiDihpIg5qKF55Sw55m+6LKo576k77yG5aSc5pmv77yI5Y+v6bqX6Zyy5aCC77yJIiwiMS8yMCI6IumAgOaIv+WvhOihjOadjiDihpIg6Zuj5rOi5pyA5b6M6KOc6LKoIOKGkiDov5TnqIsifSwidGF4Tm90ZXMiOiLjgJDml6XmnKzmlrDliLbpgIDnqIXvvIgyMDI2LzExLzEg6LW377yJ44CRXG4xLiDlhYjku5jlkKvnqIXlg7nvvIzlkIzlupflkIzml6XmnKrnqIXmu78gwqU1LDAwMO+8m+WPlua2iOa2iOiAl+WTgeeJueauiuWvhuWwgeiii++8jOS9huWig+WFp+S4jeWPr+S9v+eUqO+8j+mjn+eUqOOAglxuMi4g6Zui5aKD5YWI5p+l6amX5YaN6KiX6YGL77yI57ag54eI5Y+v55u05o6l6KiX6YGL77yM57SF54eI6ZyA5Ye656S65a+m54mp77yJ44CCXG5cbuOAkDIwMjcg5qmf5aC077yG6KGM5YuV6Zu75rqQ6KaP5a6a44CRXG4zLiDllq7poYYgMTAwV2gg5Lul5LiL44CB5q+P5Lq65pyA5aSaIDIg6aGG44CB56aB5q2i6KiX6YGL44CB56aB5q2i5pS+6aCt6aCC572u54mp5quD44CB5qmf5LiK56aB55So6IiH56aB5YWF6Zu744CCIiwiZXhjaGFuZ2VSYXRlIjowLjIwNCwic3RlcEdvYWwiOjEyMDAwLCJzdGVwc0J5RGF0ZSI6eyIxLzEzIjowLCIxLzE0IjowLCIxLzE1IjowLCIxLzE2IjowLCIxLzE3IjowLCIxLzE4IjowLCIxLzE5IjowLCIxLzIwIjowfSwid2VhdGhlckJ5RGF0ZSI6eyIxLzEzIjp7ImhpZ2giOjEwLCJsb3ciOjMsImNvbmRpdGlvbiI6ImNsb3VkeSIsImNvbGRQcmVmIjoibm9ybWFsIiwidHJpcFR5cGUiOiJtaXhlZCJ9LCIxLzE0Ijp7ImhpZ2giOjksImxvdyI6MSwiY29uZGl0aW9uIjoic3VubnkiLCJjb2xkUHJlZiI6Im5vcm1hbCIsInRyaXBUeXBlIjoib3V0ZG9vciJ9LCIxLzE1Ijp7ImhpZ2giOjEwLCJsb3ciOjMsImNvbmRpdGlvbiI6ImNsb3VkeSIsImNvbGRQcmVmIjoibm9ybWFsIiwidHJpcFR5cGUiOiJtaXhlZCJ9LCIxLzE2Ijp7ImhpZ2giOjksImxvdyI6MiwiY29uZGl0aW9uIjoic3VubnkiLCJjb2xkUHJlZiI6Im5vcm1hbCIsInRyaXBUeXBlIjoib3V0ZG9vciJ9LCIxLzE3Ijp7ImhpZ2giOjEwLCJsb3ciOjMsImNvbmRpdGlvbiI6ImNsb3VkeSIsImNvbGRQcmVmIjoibm9ybWFsIiwidHJpcFR5cGUiOiJtaXhlZCJ9LCIxLzE4Ijp7ImhpZ2giOjEwLCJsb3ciOjQsImNvbmRpdGlvbiI6InN1bm55IiwiY29sZFByZWYiOiJub3JtYWwiLCJ0cmlwVHlwZSI6Im1hbGwifSwiMS8xOSI6eyJoaWdoIjo3LCJsb3ciOjAsImNvbmRpdGlvbiI6IndpbmR5IiwiY29sZFByZWYiOiJub3JtYWwiLCJ0cmlwVHlwZSI6Im91dGRvb3IifSwiMS8yMCI6eyJoaWdoIjoxMCwibG93IjozLCJjb25kaXRpb24iOiJjbG91ZHkiLCJjb2xkUHJlZiI6Im5vcm1hbCIsInRyaXBUeXBlIjoibWl4ZWQifX0sImZsaWdodE5vdGVzIjoi44O76K2354Wn77yLVmlzaXQgSmFwYW4gV2ViIFFSIENvZGVcbuODu+mAgOeoheaGkeitieiIh+WVhuWTgeeVmeWtmOiHs+mbouWig+afpemplyIsImN1c3RvbUZlYXR1cmVzIjpbXSwidGlwcyI6W3siaWQiOiJpZF9teWQ4b25wdF81bXFleiIsInByaW9yaXR5IjoiaGlnaCIsImNhdGVnb3J5Ijoi56m/6KGj5L+d5pqWIiwidGl0bGUiOiLlrqTlhafmmpbmsKPlvojlvLfvvIzpgb/lhY3otoXljprpq5jpoJjvvIvmpbXmmpbnmbznhrHooaMiLCJjb250ZW50Ijoi5oi25aSW5Ya35L2G6Zu76LuK6IiH55m+6LKo5pqW5rCj5by377yM5bu66K2w44CM5rSL6JSl5byP56m/5rOV44CN5pa55L6/56m/6ISr44CCIiwidXJsIjoiaHR0cHM6Ly93d3cudGhyZWFkcy5jb20vQHRoeWZveDYvcG9zdC9EaGhNWU53STNtWiIsImRvbmUiOmZhbHNlLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF81b3V5biIsInByaW9yaXR5IjoiaGlnaCIsImNhdGVnb3J5Ijoi54++6YeR77yG6YCA56iFIiwidGl0bGUiOiLlgpnotrMgwqUxLDAwMO+8j+ehrOW5o+iIh+mAgOeoheaZguauteimj+WKgyIsImNvbnRlbnQiOiLnpZ7npL7pppnmsrnpjKLjgIHliqDlgLzoiIfpg6jliIblsI/lupfpnIDnj77ph5HvvJvpm4bkuK3pgIDnqIXpgb/lhY3lpKnlpKnmiZvph43jgIIiLCJ1cmwiOiJodHRwczovL3d3dy50aHJlYWRzLmNvbS9AbGl1amlhbGk1ODE5L3Bvc3QvRGhib3hjdmlGbFMiLCJkb25lIjpmYWxzZSwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfNnNrdzYiLCJwcmlvcml0eSI6ImhpZ2giLCJjYXRlZ29yeSI6Iua3seWknOaOoeiytyIsInRpdGxlIjoi5ZSQ5ZCJ6Ki25b635rex5aSc54ef5qWt5YKZ5qGIIiwiY29udGVudCI6IumBk+mgk+WggO+8j+W+oeWggueti++8j+aiheeUsOacrOW6lyAyNGjvvJvljYPml6XliY3oh7MgMDQ6MDDjgIHmlrDkuJbnlYwgTUVHQSDoh7MgMDU6MDDjgIIiLCJ1cmwiOiJodHRwczovL3d3dy50aHJlYWRzLmNvbS9Ac2h1eGluMzIyL3Bvc3QvRGhXcWRrQ2lQR3giLCJkb25lIjpmYWxzZSwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfemRuangiLCJwcmlvcml0eSI6Im1lZGl1bSIsImNhdGVnb3J5Ijoi5Lqk6YCa56Wo5YO5IiwidGl0bGUiOiLpl5zopb/mqZ/loLTllK7npajmqZ/lg7nmoLzlt67nlbAiLCJjb250ZW50Ijoi5bi46KaLIMKlOTcwIOiIhyDCpTEsODQwIOi1t+WFqeeoruWDueagvO+8jOS+neebrueahOWcsOiIh+eJueaApeWKg+S9jeWIhumWi+eiuuiqjeOAgiIsInVybCI6Imh0dHBzOi8vd3d3LnRocmVhZHMuY29tL0BmZWlmZWlkZWZmZC9wb3N0L0RobUlnWlhpSG1PIiwiZG9uZSI6ZmFsc2UsInBob3RvIjoiIn1dLCJwYWNraW5nIjpbeyJpZCI6ImlkX215ZDhvbnB0X2ZpcGViIiwiY2F0ZWdvcnkiOiLlh7rlnIvliY3jg7tlU0lN6IiH5omL57qMIiwibmFtZSI6ImVTSU0g6LO86LK36IiHIFFSIENvZGUg5YKZ5Lu977yI55WZ5qmf5aC0IFdpLUZpIOWCmeahiO+8iSIsImNoZWNrZWQiOmZhbHNlLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF9oNXF3MiIsImNhdGVnb3J5Ijoi5Ye65ZyL5YmN44O7ZVNJTeiIh+aJi+e6jCIsIm5hbWUiOiJWaXNpdCBKYXBhbiBXZWIg5YWl5aKD77yG5rW36Zec5aGr5a+r5a6M5oiQIiwiY2hlY2tlZCI6ZmFsc2UsInBob3RvIjoiIn0seyJpZCI6ImlkX215ZDhvbnB0X2JrMnoyIiwiY2F0ZWdvcnkiOiLljrvlnIvjg7vpmqjouqvooYzmnY4iLCJuYW1lIjoi6KGM5YuV6Zu75rqQ77yI5Zau6aGGIOKJpDEwMFdo44CB5pyA5aSaMumhhuOAgemYsuefrei3r++8iSIsImNoZWNrZWQiOmZhbHNlLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF9jcGxhZiIsImNhdGVnb3J5Ijoi5Y675ZyL44O76Zqo6Lqr6KGM5p2OIiwibmFtZSI6Iuitt+eFp+OAgeaXpeWck+ePvumIlO+8i8KlMTAwIOehrOW5o+OAgVN1aWNh77yPSUNPQ0EiLCJjaGVja2VkIjpmYWxzZSwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfdzhwMWEiLCJjYXRlZ29yeSI6IuWOu+Wci+ODu+iol+mBi+ihjOadjiIsIm5hbWUiOiLpmLLpoqjlpJblpZfvvIvmtIvolKXlvI/lhafmkK3vvIjmh4nku5jlrqTlhafmmpbmsKPvvIkiLCJjaGVja2VkIjpmYWxzZSwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfdHlkbDQiLCJjYXRlZ29yeSI6IuWOu+Wci+ODu+iol+mBi+ihjOadjiIsIm5hbWUiOiLlnI3lt77jgIHmiYvlpZfjgIHmr5vluL3jgIHlpb3otbDmsKPloorpnosiLCJjaGVja2VkIjpmYWxzZSwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfYmRudG8iLCJjYXRlZ29yeSI6IuWbnuWci+ODu+afpempl+iIh+aJk+WMhSIsIm5hbWUiOiLpgIDnqIXllYblk4HpmqjouqvlvoXmn6XpqZfvvIjntqDnh4jlvozlho3oqJfpgYvvvIkiLCJjaGVja2VkIjpmYWxzZSwicGhvdG8iOiIifV0sIml0aW5lcmFyaWVzIjpbeyJpZCI6ImlkX215ZDhvbnB0X3JubGRyIiwiZGF0ZSI6IjEvMTMiLCJ0aW1lIjoiMTA6MjUg4oCTIDEyOjMwIiwidHJhbnNwb3J0Ijoi5Y2X5rW36Zu76ZC1IFJhcGk6dCDnibnmgKUg77yLIOWNg+aXpeWJjee3miIsInJvdXRlIjoiS0lYIOKGkiDljZfmtbfpm6Pms6Ig4oaSIOaru+W3ne+8iOaIluatpeihjO+8iSIsInRpdGxlIjoi5YWl5aKD6aCY6KGM5p2OIOKGkiDmkK0gUmFwaTp0IOmAsuW4guWNgOaUvuihjOadjiIsIm5vdGUiOiIxNjowMCDliY3oi6XnhKHms5XlhaXkvY/lhYjlr4TlrZjvvJvpoIbot6/lkIPljYjppJDkuKbmj5vplosgwqUxLDAwMCDoiIfnoazluaPjgIIiLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF8xNzlqcSIsImRhdGUiOiIxLzEzIiwidGltZSI6IjEzOjMwIOKAkyAxNjozMCIsInRyYW5zcG9ydCI6IuWNg+aXpeWJjee3mu+8j+W+oeWggueti+e3miDmiJYg5q2l6KGMIiwicm91dGUiOiLmq7vlt53vvI/pm6Pms6Ig4oaUIOW/g+m9i+apiyIsInRpdGxlIjoi5b+D6b2L5qmL562L5ZWG5bqX6KGXIO+8iyDlv4PpvYvmqYsgUEFSQ08g4oaSIOWbniBGRFMgWkVBTCDlhaXkvY8iLCJub3RlIjoi5YWI55yL5r2u5rWB6YG454mp44CB6KeS6Imy5ZGo6YKK6IiH5b+r6ZaD5bqX77yMMTY6MDAg5ou/6ZGw5YyZ5ZaY5Y+j5rCj44CCIiwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfbm81MGIiLCJkYXRlIjoiMS8xMyIsInRpbWUiOiIxNjozMCDigJMgMjE6MDAiLCJ0cmFuc3BvcnQiOiLmraXooYzvvI/ljYPml6XliY3nt5oiLCJyb3V0ZSI6Iuaru+W3nSDihpQg6YGT6aCT5aCA77yG6LaF5ZWGIiwidGl0bGUiOiLpgZPpoJPloIDlpJzmma/mmZrppJAg4oaSIOi2heWVhuiyt+malOWkqeaXqemkkOaXqeedoSIsIm5vdGUiOiLmi43lm7rlipvmnpzot5Hot5HkurrjgIHpgYvmsrPlpJzmma/vvIwyMjozMCDliY3nnaHjgIIiLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF8zZGM0byIsImRhdGUiOiIxLzE0IiwidGltZSI6IjA2OjUwIOKAkyAxMDozMCIsInRyYW5zcG9ydCI6Ik9zYWthIE1ldHJvIO+8iyDkuqzpmKrnibnmgKUg77yLIOW4guW3tOWjqyIsInJvdXRlIjoi5qu75bed4oaS6Zuj5rOi4oaS5reA5bGL5qmL4oaS56WH5ZyS5Zub5qKd4oaS6YeR6Zaj5a+6IiwidGl0bGUiOiLml6nlh7rploDlvoDkuqzpg70g4oaSIOmHkemWo+Wvuu+8iDA5OjAw4oCTMTc6MDDvvIkiLCJub3RlIjoiMDY6NTAg5Ye655m86YG/5Lq65r2u77yM5YGc55WZ57SEIDEuNWhy44CCIiwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfMWU0OW0iLCJkYXRlIjoiMS8xNCIsInRpbWUiOiIxMDozMCDigJMgMTQ6MDAiLCJ0cmFuc3BvcnQiOiLluILlt7Tlo6vvvI/lnLDpkLUg4oaSIEpSIOWliOiJr+e3muaIluS6rOmYqiIsInJvdXRlIjoi6YeR6Zaj5a+6IOKGkiDnqLvojbfnq5kiLCJ0aXRsZSI6IuS8j+imi+eou+iNt+Wkp+ekvu+8iOWQq+mAlOS4reewoemkkOijnOe1pu+8iSIsIm5vdGUiOiLljYPmnKzps6XlsYXlj4Pmi5zmi43nhafvvIzlgZznlZnntIQgMmhy44CCIiwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfOWRxYzUiLCJkYXRlIjoiMS8xNCIsInRpbWUiOiIxNDowMCDigJMgMTk6MDAiLCJ0cmFuc3BvcnQiOiJKUu+8j+S6rOmYqiDihpIg5riF5rC05LqU5qKd77yP56WH5ZyS5Zub5qKdIOKGkiDlm57lpKfpmKoiLCJyb3V0ZSI6Iua4heawtOWvuu+8huS6jOOAgeS4ieW5tOWdgiDihpIg5reA5bGL5qmLIOKGkiDmq7vlt50iLCJ0aXRsZSI6Iua4heawtOWvuiDvvIYg5LqM44CB5LiJ5bm05Z2CIOKGkiDlm57pm6Pms6LvvI/mq7vlt53mmZrppJAiLCJub3RlIjoiMTk6MDDigJMyMDozMCDnhrHpo5/mmZrppJDlvozml6npu57kvJHmga/jgIIiLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF92MHRtbiIsImRhdGUiOiIxLzE1IiwidGltZSI6IjA5OjAwIOKAkyAxMjowMCIsInRyYW5zcG9ydCI6IuWNg+aXpeWJjee3miDihpIg6LC355S657ea77yP5Lit5aSu57eaIiwicm91dGUiOiLmq7vlt50g4oaSIOiwt+eUuuWbm+S4geebru+8j+ajruS5i+WuriIsInRpdGxlIjoi5aSn6Ziq5Z+O5YWs5ZySIO+8iyDlpKnlrojplqMiLCJub3RlIjoiMDk6MDDigJMxODowMO+8jOWBnOeVmee0hCAyaHLjgIIiLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF9oODJhNyIsImRhdGUiOiIxLzE1IiwidGltZSI6IjEyOjAwIOKAkyAxNzowMCIsInRyYW5zcG9ydCI6IuWcsOmQtSDihpIg5q2l6KGMIiwicm91dGUiOiLlv4PpvYvmqYsg4oaUIOWNl+iIueWgtCDihpQg576O5ZyL5p2RIiwidGl0bGUiOiLljYjppJAg4oaSIOW/g+m9i+api++8j+WNl+iIueWgtO+8j+e+juWci+adkemAm+ihlyIsIm5vdGUiOiLkuLvmlLsgQkVBTVPjgIFhZGlkYXMgT3JpZ2luYWxz44CBRjEg6IGv5ZCN5qy+44CB5Y+k6JGX6IiH6YG454mp44CCIiwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfd2Fib2giLCJkYXRlIjoiMS8xNSIsInRpbWUiOiIxNzowMCDigJMgMjE6MzAiLCJ0cmFuc3BvcnQiOiLmraXooYwg4oaSIOimlumrlOWKm+aQreWcsOmQteWbnuaru+W3nSIsInJvdXRlIjoi5b+D6b2L5qmL77yP6YGT6aCT5aCAIiwidGl0bGUiOiLlpKfkuLjlv4PpvYvmqYvlupfvvIgyMDowMCDmiZPng4rvvInihpIg5pma6aSQ5Zue5oi/Iiwibm90ZSI6IuacrOmkqOe+juWmneacjemjvu+8huWNl+mkqOeyvuWTgemFjeS7tuOAgiIsInBob3RvIjoiIn0seyJpZCI6ImlkX215ZDhvbnB0X25scXJ6IiwiZGF0ZSI6IjEvMTYiLCJ0aW1lIjoiMDg6MzAg4oCTIDEzOjAwIiwidHJhbnNwb3J0Ijoi6L+R6ZC15aWI6Imv57eaIOW/q+mAn+aApeihjCIsInJvdXRlIjoi5aSn6Ziq6Zuj5rOiIOKGkiDov5HpkLXlpYjoia8iLCJ0aXRsZSI6IuWliOiJr+WFrOWckumktem5vyDvvIsg5p2x5aSn5a+6Iiwibm90ZSI6IjA3OjMw4oCTMTc6MzDvvIzlkKvpgJTkuK3nsKHppJDjgIIiLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF9rMGFtOCIsImRhdGUiOiIxLzE2IiwidGltZSI6IjEzOjAwIOKAkyAxNzozMCIsInRyYW5zcG9ydCI6IuatpeihjO+8j+WliOiJr+S6pOmAmuW3tOWjqyDihpIg6L+R6ZC1Iiwicm91dGUiOiLmmKXml6XlpKfnpL4g4oaSIOi/kemQteWliOiJryDihpIg5aSn6Ziq6Zuj5rOiIiwidGl0bGUiOiLlpYjoia/ljYjppJAg4oaSIOaYpeaXpeWkp+ekviDihpIg5pCt6L+R6ZC15Zue6Zuj5rOiIiwibm90ZSI6IumHnOmjr+OAgeeDj+m+jem6teOAgem6u+ezrOetieWcqOWcsOe+jumjn+OAgiIsInBob3RvIjoiIn0seyJpZCI6ImlkX215ZDhvbnB0X2V2ZDQxIiwiZGF0ZSI6IjEvMTYiLCJ0aW1lIjoiMTc6MzAg4oCTIDIxOjMwIiwidHJhbnNwb3J0Ijoi5q2l6KGMIiwicm91dGUiOiLljZfmtbfpm6Pms6Lnq5nlkajpgooiLCJ0aXRsZSI6Iumbo+azouWFrOWckiDvvIYg6Zuj5rOiIENJVFkg5pys6aSo77yL5pma6aSQIiwibm90ZSI6Iumbo+azouWFrOWckiAxMTowMOKAkzIzOjAw44CB6Zuj5rOiIENJVFkg5pys6aSoIDExOjAw4oCTMjI6MDDjgIIiLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF94MGpjeSIsImRhdGUiOiIxLzE3IiwidGltZSI6IjA5OjMwIOKAkyAxMjoxNSIsInRyYW5zcG9ydCI6IuatpeihjO+8j+WNg+aXpeWJjee3miIsInJvdXRlIjoi5qu75bedIOKGkiDml6XmnKzmqYsg4oaSIOmbo+azouWFq+mYquelnuekviIsInRpdGxlIjoi6buR6ZaA5biC5aC05pep5Y2I6aSQIO+8iyDpm6Pms6LlhavpmKrnpZ7npL4iLCJub3RlIjoi542F5a2Q5q6/5ouN54Wn77yM5YGc55WZ57SEIDFocuOAgiIsInBob3RvIjoiIn0seyJpZCI6ImlkX215ZDhvbnB0X3lvejdzIiwiZGF0ZSI6IjEvMTciLCJ0aW1lIjoiMTI6MzAg4oCTIDIxOjAwIiwidHJhbnNwb3J0Ijoi5q2l6KGMIOKGkiDoppbpq5TlipvmkK3lnLDpkLXlm57mq7vlt50iLCJyb3V0ZSI6IuaXpeacrOapi+mbu+mbu+ihlyDihpIg6Zuj5rOi5ZGo6YKKIiwidGl0bGUiOiLml6XmnKzmqYvpm7vpm7vooZfmjJblr7Yg4oaSIOaZmumkkOWbnuaIvyIsIm5vdGUiOiLpi7zmma7mi4njgIHmqKHlnovlupfjgIHkuozmiYvpgYrmiLLoiIflkajpgorjgIIiLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF9yeDB4dyIsImRhdGUiOiIxLzE4IiwidGltZSI6IjEwOjAwIOKAkyAxMzowMCIsInRyYW5zcG9ydCI6IuWNg+aXpeWJje+8j+Wguueti+e3miDihpIg5b6h5aCC562L57eaIiwicm91dGUiOiLmq7vlt50g4oaSIOaDoOe+jumgiOeUuu+8j+WLleeJqeWckuWJjSDihpIg5b+D6b2L5qmLIiwidGl0bGUiOiLpgJrlpKnplqMg77yGIOaWsOS4lueVjOS4sueCuOWNiOmkkCDihpIg5Zue5b+D6b2L5qmLIiwibm90ZSI6IumAmuWkqemWoyAwOTowMOKAkzIxOjQ144CCIiwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfb2sxcTYiLCJkYXRlIjoiMS8xOCIsInRpbWUiOiIxMzowMCDigJMgMjE6MzAiLCJ0cmFuc3BvcnQiOiLmraXooYwg4oaSIOWbnuaru+W3nSIsInJvdXRlIjoi5b+D6b2L5qmL562L77yPUEFSQ0/vvI/lpKfkuLgg4oaSIOmBk+mgk+WggCIsInRpdGxlIjoi6ZuG5Lit6YCA56iF5o6h6LK377yIN2hy77yJ4oaSIOmBk+mgk+WggOaZmumkkO88huaJk+WMhSIsIm5vdGUiOiJCRUFNU+OAgWFkaWRhcyBPcmlnaW5hbHPjgIFGMSDoga/lkI3mrL7pm4bkuK3lkIzppKjntZDluLPjgIIiLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF95Y3NoYyIsImRhdGUiOiIxLzE5IiwidGltZSI6IjA4OjMwIOKAkyAxMjowMCIsInRyYW5zcG9ydCI6IuW+oeWggueti+e3miDvvIsg6Ziq5oCl5be05aOrIDI5IOiZnyIsInJvdXRlIjoi6Zuj5rOi77yP5b+D6b2L5qmLIOKGkiDljYPph4zkuK3lpK4g4oaSIOWLneWwvuWvuiIsInRpdGxlIjoi5YyX5pSdIOWLneWwvuWvuuWPg+aLnOaLjeeFpyIsIm5vdGUiOiIwODowMOKAkzE3OjAw77yM54+t5qyh55aP5YWI5p+l5pmC5Yi777yb5bGx5Y2A6aKo5aSn5b+F5oi05omL5aWX44CCIiwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfemFnMDgiLCJkYXRlIjoiMS8xOSIsInRpbWUiOiIxMjowMCDigJMgMTc6MzAiLCJ0cmFuc3BvcnQiOiLpmKrmgKXlt7Tlo6sgMjkg6JmfIOKGkiDlvqHloILnrYvnt5oiLCJyb3V0ZSI6IuWLneWwvuWvuiDihpIg5Y2D6YeM5Lit5aSuIOKGkiDmooXnlLAiLCJ0aXRsZSI6IuaiheeUsOWNiOmkkCDihpIgTFVDVUHvvI/pmKrmgKXvvI/lpKfkuLjmooXnlLAiLCJub3RlIjoi6aCG6YGT6LK3IOWPr+m6l+mcsuWggiBDQU5FTMOJ44CCIiwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfaWRlOTAiLCJkYXRlIjoiMS8xOSIsInRpbWUiOiIxNzozMCDigJMgMjE6MDAiLCJ0cmFuc3BvcnQiOiLmraXooYwg4oaSIOW+oeWggueti++8j+WNg+aXpeWJjee3muWbnuaru+W3nSIsInJvdXRlIjoiR1JBTkQgRlJPTlQg4oaSIOiXjeWkqeWkp+W7iCDihpIgSEVQIEZJVkUvTElOS1MiLCJ0aXRsZSI6IuaiheeUsOWknOaZr+aZmumkkCDihpIgSEVQIEZJVkUg5oiWIExJTktTIFVNRURBIiwibm90ZSI6IueahueHn+alreWIsCAyMTowMOOAgiIsInBob3RvIjoiIn0seyJpZCI6ImlkX215ZDhvbnB0X2l0ZDBrIiwiZGF0ZSI6IjEvMjAiLCJ0aW1lIjoiMDk6MzAg4oCTIDE1OjMwIiwidHJhbnNwb3J0Ijoi5q2l6KGM77yP5Y2D5pel5YmN57eaIiwicm91dGUiOiJGRFMgWkVBTCDihpIg5Y2X5rW36Zuj5rOiIOKGkiDpq5jls7blsYvvvI9DSVRZIiwidGl0bGUiOiLpgIDmiL/lr4TooYzmnY4g4oaSIOmbo+azouacgOW+jOijnOiyqO+8huWNiOmkkCDihpIg5Y+W6KGM5p2OIiwibm90ZSI6IuWNl+a1t+mbo+azoue9rueJqeargyDCpTcwMOKAk8KlOTAwIOaIluS6uuW3peWvhOaUviDCpTgwMOKAk8KlMSwwMDDjgIIiLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4b25wdF81a2M2OSIsImRhdGUiOiIxLzIwIiwidGltZSI6IjE1OjMwIOKAkyAxODo1NSIsInRyYW5zcG9ydCI6IuWNl+a1t+mbu+mQtSBSYXBpOnQg54m55oClIiwicm91dGUiOiLljZfmtbfpm6Pms6Ig4oaSIEtJWCIsInRpdGxlIjoi5pCtIFJhcGk6dCDlvoDpl5zopb/mqZ/loLQg4oaSIOmAgOeoheafpempl++8hjE4OjU1IOi1t+mjmyIsIm5vdGUiOiLlhYjotbDpgIDnqIXmn6XpqZfli5Xnt5rlho3oqJfpgYvvvIzpoJDnlZnmjpLpmornt6nooZ3jgIIiLCJwaG90byI6IiJ9XSwiZm9vZHMiOlt7ImlkIjoiaWRfbXlkOTIzZjlfeWVocmEiLCJuYW1lIjoi5aSn6Ziq6Zuj5rOi5aW95ZCD5ouJ6bq1IiwiZGF0ZSI6IjEvMTMiLCJhcmVhIjoiIiwibm90ZSI6IiIsInVybCI6Imh0dHBzOi8vd3d3LnRocmVhZHMuY29tL0BibHVlX19fXzM0L3Bvc3QvRGhYaXRNVEdDLWciLCJlYXRlbiI6ZmFsc2UsInBob3RvIjoiIn0seyJpZCI6ImlkX215ZDkxdXlsXzg4dTY5IiwibmFtZSI6IuWkp+mYquW/heWQgyIsImRhdGUiOiIxLzEzIiwiYXJlYSI6IiIsIm5vdGUiOiLlpKfpmKrnh5LjgIHnq6DprZrnh5LjgIHkuLLngrjjgIIiLCJ1cmwiOiJodHRwczovL3d3dy50aHJlYWRzLmNvbS9AbGl1eXVhbnl1YW41NTY2L3Bvc3QvRGhYWWZvM0dmZ24iLCJlYXRlbiI6ZmFsc2UsInBob3RvIjoiIn0seyJpZCI6ImlkX215ZDkxazhmX2x3NTl2IiwibmFtZSI6IuWkp+mYque+jumjn+ethuiomCIsImRhdGUiOiIxLzEzIiwiYXJlYSI6IiIsIm5vdGUiOiLpgZTmkanngrjkuLLmlrDkuJbnlYznuL3lupfjgIFSaWt1cm8g6ICB54i654i66LW35Y+46JuL57OV44CB576O5rSl5LmL5aSn6Ziq54eS44CB56ug6a2a54eS6YGT5qiC44CB5LiA6Jit5ouJ6bq16YGT6aCT5aCA5bqXIiwidXJsIjoiaHR0cHM6Ly93d3cudGhyZWFkcy5jb20vQHJvb2xlejU1My9wb3N0L0RoV3Q4am1tSHFiIiwiZWF0ZW4iOmZhbHNlLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ5MTFqZV8xZDFjdiIsIm5hbWUiOiLlpKfpmKroiIfnpZ7miLbmnIDllpzmraHnmoQgMTAg5qij576O6aOfIiwiZGF0ZSI6IjEvMTMiLCJhcmVhIjoiIiwibm90ZSI6IuelnuaItueJm+eHkuiCieOAgeaiheeUsCBIYW5hZGFrbyDnq6DprZrnh5LjgIFTVUtJWUFLSSBGVUpJTU9UTyDlo73llpznh5LjgIHnkrDnkIPlvbHln47po5/nianjgIFncmVuaWVyIOeUnOm7nuOAgeeJm+iIjOeahOaquOaqrOOAgeaiheeUsCBOYW5pd2EgTWVuamlybyBaRU4g5ouJ6bq1562J44CCIiwidXJsIjoiaHR0cHM6Ly93d3cudGhyZWFkcy5jb20vQHl1bmFhXzAuMC9wb3N0L0RoV3EwLXlreFo3IiwiZWF0ZW4iOmZhbHNlLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ5MG96Y190eGk3NSIsIm5hbWUiOiLpgZPpoJPloIDpu5Hmr5vlkozniZvnh5Logokg6YGT6aCT5aCA44G/44Gk44KLIiwiZGF0ZSI6IjEvMTMiLCJhcmVhIjoi5L2N5pa85qC85Yqb6auY55yL5p2/6ZmE6L+R77yM5Y+v55u05o6l5YWl5bqn77yM5pyJ6YGp5ZCI5YWp5Lq655qE5bqn5L2N44CCIiwibm90ZSI6IiIsInVybCI6Imh0dHBzOi8vd3d3LnRocmVhZHMuY29tL0BvdHRlcnJycjcyMS9wb3N0L0RoV180QTJtRTVJIiwiZWF0ZW4iOmZhbHNlLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4enZyeV9taDVrMyIsIm5hbWUiOiLnvo7po5/mlLbol48iLCJkYXRlIjoiMS8xMyIsImFyZWEiOiIiLCJub3RlIjoiIiwidXJsIjoiaHR0cHM6Ly93d3cudGhyZWFkcy5jb20vQGRlbHBoaW5pdW1fZHJhdy9wb3N0L0RoaHRKcDFEdzNnIiwiZWF0ZW4iOmZhbHNlLCJwaG90byI6IiJ9LHsiaWQiOiJpZF9teWQ4eDQwc19yMnRpcSIsIm5hbWUiOiLml6XmnKzotoXllYYiLCJkYXRlIjoiMS8xMyIsImFyZWEiOiIiLCJub3RlIjoiIiwidXJsIjoiaHR0cHM6Ly93d3cudGhyZWFkcy5jb20vQGNhY2F3Z18vcG9zdC9EaFZjVnJIRS1IRCIsImVhdGVuIjpmYWxzZSwicGhvdG8iOiIifSx7ImlkIjoiaWRfbXlkOHZ2Y3FfdDF6b24iLCJuYW1lIjoi6LaF5ZWG5YyX5rW36YGT6bq757Os5rOh6IqZIiwiZGF0ZSI6IjEvMTMiLCJhcmVhIjoiIiwibm90ZSI6IiIsInVybCI6Imh0dHBzOi8vd3d3LnRocmVhZHMuY29tL0BkYXlvZmZ3b3JrZXJfL3Bvc3QvRGhYWFRpbEdCTVIiLCJlYXRlbiI6ZmFsc2UsInBob3RvIjoiIn0seyJpZCI6ImlkX215ZDhvbnB0X285MGw2IiwibmFtZSI6IuWPr+m6l+mcsuWggiBDQU5FTMOJIiwiZGF0ZSI6IjEvMTkiLCJhcmVhIjoi5qKF55SwIiwibm90ZSI6IuW/heiyt+eUnOm7niIsImVhdGVuIjpmYWxzZSwicGhvdG8iOiIiLCJ1cmwiOiIifSx7ImlkIjoiaWRfbXlkOG9ucHRfZGtkdjYiLCJuYW1lIjoi5L2G6aas5bGL54eS6IKJ5Y2I6aSQ77yIQGJvc3N1bl9nZDA4MjHvvIkiLCJkYXRlIjoiMS8xNSIsImFyZWEiOiLlv4PpvYvmqYsiLCJub3RlIjoi5ZWG5qWt5Y2I6aSQIMKlMiw1MDAg6buR5q+b5ZKM54mb44CB542o56uL5YyF5buC44CB55m96aOv54Sh6ZmQ57qMIiwiZWF0ZW4iOmZhbHNlLCJwaG90byI6IiIsInVybCI6Imh0dHBzOi8vd3d3LnRocmVhZHMuY29tL0Bib3NzdW5fZ2QwODIxL3Bvc3QvRGhYQklROEVfR0oifSx7ImlkIjoiaWRfbXlkOG9ucHRfZDAwOTYiLCJuYW1lIjoi6buR5q+b5ZKM54mb54eS6IKJIOmBk+mgk+WggOOBv+OBpOOCi++8iEBvdHRlcnJycjcyMe+8iSIsImRhdGUiOiIxLzEzIiwiYXJlYSI6IumBk+mgk+WggCIsIm5vdGUiOiLmoLzlipvpq5jnnIvmnb/pmYTov5HvvIzmnInpganlkIjlhankurrluqfkvY0iLCJlYXRlbiI6ZmFsc2UsInBob3RvIjoiIiwidXJsIjoiaHR0cHM6Ly93d3cudGhyZWFkcy5jb20vQG90dGVycnJyNzIxL3Bvc3QvRGhXXzRBMm1FNUkifSx7ImlkIjoiaWRfbXlkOG9ucHRfYm5sMTMiLCJuYW1lIjoiTmlzaGl5YSDng4/pvo3purXnmb7lubTogIHlupfvvIhAbWlueXVfX18y77yJIiwiZGF0ZSI6IjEvMTUiLCJhcmVhIjoi5b+D6b2L5qmLIiwibm90ZSI6IueDj+m+jem6teiAgeW6l+aOqOiWpiIsImVhdGVuIjpmYWxzZSwicGhvdG8iOiIiLCJ1cmwiOiJodHRwczovL3d3dy50aHJlYWRzLmNvbS9AbWlueXVfX18yL3Bvc3QvRGhoNXdDV253WFMifSx7ImlkIjoiaWRfbXlkOG9ucHRfYzAwankiLCJuYW1lIjoi6YGT6aCT5aCA5aO95Zac54eS5ZCD5Yiw6aO977yIQHJhYmJpdF9jYWtlX2Zvb2TvvIkiLCJkYXRlIjoiMS8xOCIsImFyZWEiOiLpgZPpoJPloIAiLCJub3RlIjoi56We5oi254mb77yP6buR5q+b5ZKM54mb77yP6Zuq6J+55ZCD5Yiw6aO977yM5ZCr56iFIMKlMTMsNzUwIOWPg+iAgyIsImVhdGVuIjpmYWxzZSwicGhvdG8iOiIiLCJ1cmwiOiJodHRwczovL3d3dy50aHJlYWRzLmNvbS9AcmFiYml0X2Nha2VfZm9vZC9wb3N0L0RoYVVObHVtQXhaIn1dLCJleHBlbnNlcyI6W3siaWQiOiJpZF9teWQ4b25wdF94eHFheiIsImRhdGUiOiIxLzEzIiwiaXRlbSI6IuWNl+a1tyBSYXBpOnQg6LuK56WoIiwiYW1vdW50IjoxNDUwLCJjdXJyZW5jeSI6IkpQWSIsInBob3RvIjoiIn1dLCJjaGVja2lucyI6W3siaWQiOiJpZF9teWQ4b25wdF82bzJwaiIsInRpdGxlIjoi6YGT6aCT5aCA5Zu65Yqb5p6c6LeR6LeR5Lq6Iiwibm90ZSI6IjEvMTMg5Yas5aSc5omT5Y2hIiwicGhvdG8iOiIiLCJjaGVja2VkSW4iOmZhbHNlfV19`;
+
+    function uid() { return "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 6); }
+    function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+    function compressImage(file, maxEdge = 860, quality = 0.72) {
+      return new Promise((res, rej) => {
+        const r = new FileReader();
+        r.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let { width: w, height: h } = img;
+            if (w > maxEdge || h > maxEdge) { if (w > h) { h = Math.round(h * maxEdge / w); w = maxEdge; } else { w = Math.round(w * maxEdge / h); h = maxEdge; } }
+            const c = document.createElement("canvas"); c.width = w; c.height = h;
+            c.getContext("2d").drawImage(img, 0, 0, w, h);
+            res(c.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = rej; img.src = ev.target.result;
+        };
+        r.onerror = rej; r.readAsDataURL(file);
+      });
+    }
+    window.openPhotoPreview = src => { if (!src) return; document.getElementById("photoPreviewImg").src = src; openModal("photoPreviewModal"); };
+    function openModal(id) { const el = document.getElementById(id); el.classList.remove("hidden"); el.classList.add("flex"); }
+    window.closeModal = id => { const el = document.getElementById(id); el.classList.add("hidden"); el.classList.remove("flex"); };
+    function showToast(m) { const el = document.getElementById("toast"); el.textContent = m; el.classList.remove("hidden"); clearTimeout(window.__t); window.__t = setTimeout(() => el.classList.add("hidden"), 2000); }
+    window.copyText = (t, m) => navigator.clipboard?.writeText(t).then(() => showToast(m || "已複製"));
+
+    function buildSeedData() {
+      let base = {};
+      try { base = JSON.parse(decodeURIComponent(escape(atob(USER_SYNC_B64)))); } catch (e) { base = {}; }
+      const threadsFeatures = THREAD_SECTIONS.map(sec => ({
+        id: sec.id, icon: sec.icon, title: sec.title, desc: sec.desc, url: "", photo: "", isThreadsSection: true,
+        items: sec.items.map(it => ({ id: uid(), text: it.title, note: it.note, url: it.url, done: false, photo: "" }))
+      }));
+      const existingCustom = Array.isArray(base.customFeatures) ? base.customFeatures : [];
+      const existingIds = new Set(existingCustom.map(c => c.id));
+      const mergedCustom = [...existingCustom, ...threadsFeatures.filter(t => !existingIds.has(t.id))];
+      const order = Array.isArray(base.tabOrder) ? [...base.tabOrder] : BUILTIN_TABS.map(t => t.id);
+      const orderSet = new Set(order);
+      threadsFeatures.forEach(tf => { const k = "custom-" + tf.id; if (!orderSet.has(k)) order.push(k); });
+
+      return {
+        appMeta: { icon: "🗻", title: "2027大阪旅遊❤️", subtitle: "1/13–1/20・富士藍白慢旅", ...(base.appMeta || {}) },
+        flight: { badge: "TPE ↔ KIX・2成人", outDate: "去程 1/13", outDepTime: "07:00", outDepPort: "TPE", outArrTime: "10:25", outArrPort: "KIX", retDate: "回程 1/20", retDepTime: "18:55", retDepPort: "KIX", retArrTime: "21:30", retArrPort: "TPE", ...(base.flight || {}) },
+        hotel: { name: "住宿：FDS ZEAL（櫻川）", addr: "2 Chome-9-23 Sakuragawa, Naniwa Ward, Osaka, 556-0022 日本", vouchers: [], ...(base.hotel || {}) },
+        tabOrder: order,
+        tabOverrides: base.tabOverrides || {},
+        hiddenTabs: Array.isArray(base.hiddenTabs) ? base.hiddenTabs : [],
+        dayTitles: base.dayTitles || {},
+        taxNotes: base.taxNotes || "",
+        exchangeRate: base.exchangeRate || 0.204,
+        stepGoal: base.stepGoal || 12000,
+        stepsByDate: base.stepsByDate || {},
+        weatherByDate: base.weatherByDate || {},
+        flightNotes: base.flightNotes || "",
+        customFeatures: mergedCustom,
+        tips: Array.isArray(base.tips) ? base.tips : [],
+        packing: Array.isArray(base.packing) ? base.packing : [],
+        itineraries: Array.isArray(base.itineraries) ? base.itineraries : [],
+        foods: Array.isArray(base.foods) ? base.foods : [],
+        expenses: Array.isArray(base.expenses) ? base.expenses : [],
+        checkins: Array.isArray(base.checkins) ? base.checkins : []
+      };
+    }
+
+    function loadData() {
+      const seed = buildSeedData();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return { ...seed, ...parsed, customFeatures: Array.isArray(parsed.customFeatures) && parsed.customFeatures.length ? parsed.customFeatures : seed.customFeatures };
+        }
+      } catch (e) {}
+      return seed;
+    }
+
+    let appData = loadData();
+    const undoStack = [];
+    let uiState = { selectedDate: "1/13", activeTab: "flight", tipFilter: "all", tempCfPhoto: "", tempTipPhoto: "", tempItPhoto: "", tempFoodPhoto: "", tempPackPhoto: "", tempExpPhoto: "", tempCheckinPhoto: "" };
+
+    function updateUndoButton() {
+      const btn = document.getElementById("undoBtn");
+      btn.disabled = undoStack.length === 0;
+      document.getElementById("undoCountBadge").textContent = undoStack.length ? `(${undoStack.length})` : "";
+    }
+    function pushUndoSnapshot(label = "操作") {
+      try { undoStack.push({ label, snapshot: JSON.stringify(appData) }); if (undoStack.length > MAX_UNDO) undoStack.shift(); updateUndoButton(); } catch (e) {}
+    }
+    function undoLastAction() {
+      if (!undoStack.length) return showToast("沒有可返回的上一步");
+      const entry = undoStack.pop();
+      appData = JSON.parse(entry.snapshot);
+      saveData(); renderAll(); updateUndoButton();
+      showToast(`已返回「${entry.label}」前一步`);
+    }
+    document.getElementById("undoBtn").onclick = undoLastAction;
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) { e.preventDefault(); undoLastAction(); }
+    });
+
+    function saveData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        document.getElementById("saveStatusText").innerHTML = `<i class="fa-solid fa-circle-check"></i> 已儲存 ${new Date().toLocaleTimeString("zh-TW", { hour: "2-digit", minute: "2-digit" })}`;
+      } catch (e) { showToast("本機空間已滿"); }
+    }
+
+    function getAllTabs() {
+      const map = new Map();
+      BUILTIN_TABS.forEach(t => { const ov = (appData.tabOverrides || {})[t.id] || {}; map.set(t.id, { id: t.id, icon: ov.icon ?? t.icon, label: ov.label ?? t.label }); });
+      (appData.customFeatures || []).forEach(cf => { const id = "custom-" + cf.id; map.set(id, { id, icon: cf.icon || "📌", label: cf.title }); });
+      const ordered = [];
+      (appData.tabOrder || []).forEach(id => { if (map.has(id)) { ordered.push(map.get(id)); map.delete(id); } });
+      map.forEach(v => ordered.push(v));
+      appData.tabOrder = ordered.map(x => x.id);
+      return ordered;
+    }
+    function getVisibleTabs() { const h = new Set(appData.hiddenTabs || []); return getAllTabs().filter(t => !h.has(t.id)); }
+
+    function renderNavBar() {
+      const tabs = getVisibleTabs();
+      if (!tabs.some(t => t.id === uiState.activeTab)) uiState.activeTab = tabs[0]?.id || "flight";
+      document.getElementById("navTabsBar").innerHTML = tabs.map(t => {
+        const active = t.id === uiState.activeTab;
+        return `<button type="button" onclick="switchTab('${t.id}')" class="shrink-0 px-3.5 py-2 rounded-2xl font-cute font-bold text-sm border ${active ? "bg-akacha text-white border-akacha shadow-sticker" : "bg-white text-ink border-akacha/15"}">${esc(t.icon)} ${esc(t.label)}</button>`;
+      }).join("");
+    }
+    window.switchTab = id => {
+      uiState.activeTab = id;
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      document.getElementById("tab-" + id)?.classList.remove("hidden");
+      renderNavBar();
+    };
+
+    function renderMetaAndFlight() {
+      document.getElementById("appIconDisplay").textContent = appData.appMeta.icon;
+      document.getElementById("appTitleDisplay").textContent = appData.appMeta.title;
+      document.getElementById("appSubtitleDisplay").textContent = appData.appMeta.subtitle;
+      const f = appData.flight;
+      document.getElementById("flightBadge").textContent = f.badge;
+      document.getElementById("flOutDate").textContent = f.outDate; document.getElementById("flOutDepTime").textContent = f.outDepTime; document.getElementById("flOutDepPort").textContent = f.outDepPort; document.getElementById("flOutArrTime").textContent = f.outArrTime; document.getElementById("flOutArrPort").textContent = f.outArrPort;
+      document.getElementById("flRetDate").textContent = f.retDate; document.getElementById("flRetDepTime").textContent = f.retDepTime; document.getElementById("flRetDepPort").textContent = f.retDepPort; document.getElementById("flRetArrTime").textContent = f.retArrTime; document.getElementById("flRetArrPort").textContent = f.retArrPort;
+      document.getElementById("hotelName").textContent = appData.hotel.name; document.getElementById("hotelAddr").textContent = appData.hotel.addr;
+      document.getElementById("flightNotesInput").value = appData.flightNotes || "";
+      document.getElementById("taxNotesInput").value = appData.taxNotes || "";
+      document.getElementById("rateInput").value = appData.exchangeRate || 0.204;
+      renderVouchers();
+    }
+    window.handleVoucherUpload = async e => { pushUndoSnapshot("上傳憑證"); for (const f of Array.from(e.target.files || [])) appData.hotel.vouchers.unshift({ id: uid(), photo: await compressImage(f) }); e.target.value = ""; saveData(); renderVouchers(); };
+    window.delVoucher = id => { pushUndoSnapshot("刪除憑證"); appData.hotel.vouchers = appData.hotel.vouchers.filter(v => v.id !== id); saveData(); renderVouchers(); };
+    function renderVouchers() { document.getElementById("voucherGallery").innerHTML = (appData.hotel.vouchers || []).map(v => `<div class="relative rounded-2xl overflow-hidden border h-28"><img src="${v.photo}" onclick="openPhotoPreview('${v.photo}')" class="w-full h-full object-cover cursor-pointer" /><button onclick="delVoucher('${v.id}')" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-ink/75 text-white text-xs">×</button></div>`).join(""); }
+
+    function renderTransit() { document.getElementById("transitOverviewList").innerHTML = DATES.map(d => `<div class="rounded-2xl bg-paper p-3.5 border border-akacha/15"><div class="font-cute font-bold text-sm text-akacha">${DAY_META[d].dayNum}（${d}）— ${esc((appData.dayTitles && appData.dayTitles[d]) || "")}</div><div class="text-sm mt-1">${esc(TRANSIT_DETAILS[d] || "")}</div></div>`).join(""); }
+
+    function renderItinerary() {
+      const d = uiState.selectedDate, meta = DAY_META[d];
+      document.getElementById("dateTimeline").innerHTML = DATES.map(dt => `<button onclick="selectDate('${dt}')" class="shrink-0 px-3.5 py-2 rounded-2xl border ${dt === d ? "bg-akacha text-white border-akacha" : "bg-paper text-ink border-akacha/15"}"><div class="font-cute font-black text-sm">${dt}</div><div class="text-xs">${DAY_META[dt].dayNum}</div></button>`).join("");
+      document.getElementById("currentDayTitle").textContent = `${meta.dayNum}（${d} 週${meta.week}）`;
+      document.getElementById("currentDaySubtitle").textContent = (appData.dayTitles && appData.dayTitles[d]) || "";
+      document.getElementById("itineraryList").innerHTML = (appData.itineraries || []).filter(i => i.date === d).map(i => `<div class="bg-cream rounded-3xl p-4 border border-akacha/15 shadow-card space-y-2"><div class="flex justify-between gap-2"><div><span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-akacha/10 text-akacha">${esc(i.time)}</span><h3 class="font-cute font-black text-lg mt-1">${esc(i.title)}</h3></div><div class="flex gap-2"><button onclick="editItinerary('${i.id}')" class="text-sm font-bold text-indigoJp">編輯</button><button onclick="delItinerary('${i.id}')" class="text-sm font-bold text-akacha">刪除</button></div></div><div class="route-pill"><i class="fa-solid fa-train-subway"></i>${esc(i.transport)}</div>${i.photo ? `<img src="${i.photo}" onclick="openPhotoPreview('${i.photo}')" class="w-full max-h-52 object-cover rounded-2xl cursor-pointer" />` : ""}${i.note ? `<div class="text-sm bg-paper rounded-2xl p-3">${esc(i.note)}</div>` : ""}</div>`).join("");
+      renderWeather();
+    }
+    window.selectDate = d => { uiState.selectedDate = d; renderItinerary(); };
+    function renderWeather() { const w = appData.weatherByDate[uiState.selectedDate] || DAY_META[uiState.selectedDate].weather; document.getElementById("weatherHigh").value = w.high; document.getElementById("weatherLow").value = w.low; document.getElementById("weatherCondition").value = w.condition; document.getElementById("weatherColdPref").value = w.coldPref || "normal"; document.getElementById("weatherTripType").value = w.tripType || "mixed"; document.getElementById("outfitAdviceBox").innerHTML = `<b>暖氣對策：</b>${w.low}°C～${w.high}°C，建議洋蔥式穿法（外套＋透氣內搭），室內暖氣強可隨時脫穿。`; }
+    ["weatherHigh","weatherLow","weatherCondition","weatherColdPref","weatherTripType"].forEach(id => document.getElementById(id).onchange = () => { pushUndoSnapshot("修改天氣"); appData.weatherByDate[uiState.selectedDate] = { high: Number(document.getElementById("weatherHigh").value || 10), low: Number(document.getElementById("weatherLow").value || 3), condition: document.getElementById("weatherCondition").value, coldPref: document.getElementById("weatherColdPref").value, tripType: document.getElementById("weatherTripType").value }; saveData(); renderWeather(); });
+
+    function renderTips() {
+      const f = uiState.tipFilter;
+      document.querySelectorAll('[id^="tipFilter-"]').forEach(b => b.className = "px-3 py-1.5 rounded-full text-sm font-bold " + (b.id === "tipFilter-" + f ? "bg-akacha text-white" : "bg-paper border"));
+      const map = { high: "🔴 高重要", medium: "🟡 中重要", low: "🟢 參考" };
+      document.getElementById("tipsList").innerHTML = (appData.tips || []).filter(t => f === "all" || t.priority === f).map(t => `<div class="rounded-2xl bg-paper p-4 border border-akacha/15 space-y-2"><div class="flex justify-between gap-2"><div><span class="text-xs font-bold px-2 py-0.5 rounded-full bg-white border">${map[t.priority] || ""}</span><div class="font-cute font-bold text-base mt-1 ${t.done ? "line-through text-inkLight" : ""}">${esc(t.title)}</div></div><div class="flex gap-2"><button onclick="editTip('${t.id}')" class="text-xs font-bold text-indigoJp">編輯</button><button onclick="delTip('${t.id}')" class="text-xs font-bold text-akacha">刪除</button></div></div><p class="text-sm">${esc(t.content)}</p>${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener" class="text-xs font-bold text-indigoJp underline">開啟連結 ↗</a>` : ""}${t.photo ? `<img src="${t.photo}" onclick="openPhotoPreview('${t.photo}')" class="w-full max-h-48 object-cover rounded-2xl cursor-pointer" />` : ""}</div>`).join("");
+    }
+    window.setTipFilter = f => { uiState.tipFilter = f; renderTips(); };
+
+    function renderCustomFeatures() {
+      document.getElementById("customPanelsContainer").innerHTML = (appData.customFeatures || []).map(cf => `
+        <section id="tab-custom-${cf.id}" class="tab-panel hidden space-y-3">
+          <div class="bg-cream rounded-3xl p-5 border border-akacha/15 shadow-card space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-cute font-black text-xl">${esc(cf.icon)} ${esc(cf.title)}</h2>
+              ${!cf.isThreadsSection ? `<button onclick="delCustom('${cf.id}')" class="text-sm font-bold text-akacha">刪除功能</button>` : ""}
+            </div>
+            ${cf.desc ? `<p class="text-sm text-inkLight">${esc(cf.desc)}</p>` : ""}
+            ${cf.url ? `<a href="${esc(cf.url)}" target="_blank" rel="noopener" class="inline-block text-sm font-bold text-indigoJp underline">功能連結備註 ↗</a>` : ""}
+            ${cf.photo ? `<img src="${cf.photo}" onclick="openPhotoPreview('${cf.photo}')" class="w-full max-h-52 object-cover rounded-2xl cursor-pointer" />` : ""}
+            <form onsubmit="addCustomItem(event,'${cf.id}')" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <input required placeholder="新增項目名稱..." class="rounded-xl bg-paper border px-3 py-2 text-sm" />
+              <input type="url" placeholder="連結備註（選填）" class="rounded-xl bg-paper border px-3 py-2 text-sm" />
+              <div class="flex gap-2">
+                <label class="btn-cute px-3 py-2 rounded-xl bg-paper border text-xs font-bold cursor-pointer flex items-center"><i class="fa-solid fa-image mr-1"></i><span>附圖</span><input type="file" accept="image/*" onchange="stageCustomAddPhoto('${cf.id}', event)" class="hidden" /></label>
+                <button class="flex-1 rounded-xl bg-matcha text-white text-sm font-bold">新增</button>
+              </div>
+            </form>
+            <div class="space-y-2.5">
+              ${(cf.items || []).map(it => `<div class="rounded-2xl bg-paper p-3.5 border border-akacha/10 space-y-1.5"><div class="flex items-start justify-between gap-2"><div class="flex items-start gap-2"><input type="checkbox" ${it.done ? "checked" : ""} onchange="togCustomItem('${cf.id}','${it.id}',this.checked)" class="mt-1 accent-matcha" /><div><div class="font-bold text-sm sm:text-base ${it.done ? "line-through text-inkLight" : ""}">${esc(it.text)}</div>${it.note ? `<div class="text-xs sm:text-sm text-inkLight mt-0.5">${esc(it.note)}</div>` : ""}${it.url ? `<a href="${esc(it.url)}" target="_blank" rel="noopener" class="inline-block text-xs font-bold text-indigoJp underline mt-1">開啟連結 ↗</a>` : ""}</div></div><div class="flex items-center gap-2 shrink-0"><label class="text-xs font-bold text-matcha cursor-pointer">圖<input type="file" accept="image/*" onchange="uploadCustomItemPhoto('${cf.id}','${it.id}',event)" class="hidden" /></label><button onclick="delCustomItem('${cf.id}','${it.id}')" class="text-xs text-akacha">刪</button></div></div>${it.photo ? `<img src="${it.photo}" onclick="openPhotoPreview('${it.photo}')" class="w-full max-h-44 object-cover rounded-xl cursor-pointer" />` : ""}</div>`).join("")}
+            </div>
+          </div>
+        </section>`).join("");
+    }
+    const stagedCustomPhotos = {};
+    window.stageCustomAddPhoto = async (cfId, e) => { const f = e.target.files?.[0]; if (!f) return; stagedCustomPhotos[cfId] = await compressImage(f); showToast("已附圖，按新增儲存"); };
+    window.addCustomItem = (e, cfId) => { e.preventDefault(); pushUndoSnapshot("新增自訂項目"); const inputs = e.target.querySelectorAll("input"); const text = inputs[0].value.trim(), url = inputs[1].value.trim(); const cf = appData.customFeatures.find(x => x.id === cfId); if (!cf || !text) return; cf.items.unshift({ id: uid(), text, note: "", url, done: false, photo: stagedCustomPhotos[cfId] || "" }); stagedCustomPhotos[cfId] = ""; saveData(); renderCustomFeatures(); switchTab("custom-" + cfId); };
+    window.uploadCustomItemPhoto = async (cfId, itId, e) => { const f = e.target.files?.[0]; if (!f) return; pushUndoSnapshot("上傳項目圖片"); const it = appData.customFeatures.find(x => x.id === cfId)?.items?.find(y => y.id === itId); if (it) { it.photo = await compressImage(f); saveData(); renderCustomFeatures(); switchTab("custom-" + cfId); } };
+    window.togCustomItem = (cfId, itId, ch) => { pushUndoSnapshot("勾選項目"); const it = appData.customFeatures.find(x => x.id === cfId)?.items?.find(y => y.id === itId); if (it) { it.done = ch; saveData(); renderCustomFeatures(); switchTab("custom-" + cfId); } };
+    window.delCustomItem = (cfId, itId) => { pushUndoSnapshot("刪除項目"); const cf = appData.customFeatures.find(x => x.id === cfId); if (cf) { cf.items = cf.items.filter(y => y.id !== itId); saveData(); renderCustomFeatures(); switchTab("custom-" + cfId); } };
+    window.delCustom = id => { pushUndoSnapshot("刪除自訂功能"); appData.customFeatures = appData.customFeatures.filter(x => x.id !== id); saveData(); renderCustomFeatures(); switchTab("flight"); };
+
+    document.getElementById("openCustomFeatureBtn").onclick = () => { document.getElementById("customFeatureForm").reset(); uiState.tempCfPhoto = ""; document.getElementById("cfPhotoStatus").textContent = "未選圖"; openModal("customFeatureModal"); };
+    document.getElementById("cfPhotoInput").onchange = async e => { const f = e.target.files?.[0]; if (!f) return; uiState.tempCfPhoto = await compressImage(f); document.getElementById("cfPhotoStatus").textContent = "已選圖"; };
+    document.getElementById("customFeatureForm").onsubmit = e => { e.preventDefault(); pushUndoSnapshot("新增自訂功能"); const cf = { id: uid(), icon: document.getElementById("cfIcon").value.trim() || "📌", title: document.getElementById("cfTitle").value.trim(), desc: document.getElementById("cfDesc").value.trim(), url: document.getElementById("cfUrl").value.trim(), photo: uiState.tempCfPhoto || "", items: [] }; appData.customFeatures.push(cf); appData.tabOrder.push("custom-" + cf.id); saveData(); renderCustomFeatures(); closeModal("customFeatureModal"); switchTab("custom-" + cf.id); };
+
+    document.getElementById("openSyncModalBtn").onclick = () => openModal("syncModal");
+    document.getElementById("generateSyncCodeBtn").onclick = () => {
+      const copy = JSON.parse(JSON.stringify(appData));
+      copy.hotel.vouchers = [];
+      copy.customFeatures = (copy.customFeatures || []).map(cf => ({ ...cf, photo: "", items: (cf.items || []).map(it => ({ ...it, photo: "" })) }));
+      copy.tips = (copy.tips || []).map(t => ({ ...t, photo: "" }));
+      copy.itineraries = (copy.itineraries || []).map(i => ({ ...i, photo: "" }));
+      copy.packing = (copy.packing || []).map(p => ({ ...p, photo: "" }));
+      copy.foods = (copy.foods || []).map(f => ({ ...f, photo: "" }));
+      copy.expenses = (copy.expenses || []).map(ex => ({ ...ex, photo: "" }));
+      copy.checkins = (copy.checkins || []).map(c => ({ ...c, photo: "" }));
+      copyText(btoa(unescape(encodeURIComponent(JSON.stringify(copy)))), "已複製同步碼（不含照片）");
+    };
+    document.getElementById("importSyncCodeBtn").onclick = () => {
+      try {
+        pushUndoSnapshot("匯入同步碼");
+        const raw = document.getElementById("syncCodeInput").value.trim();
+        const inc = JSON.parse(decodeURIComponent(escape(atob(raw))));
+        appData = { ...buildSeedData(), ...inc };
+        saveData(); renderAll(); closeModal("syncModal"); showToast("已匯入");
+      } catch (e) { undoStack.pop(); updateUndoButton(); showToast("同步碼格式錯誤"); }
+    };
+    document.getElementById("resetDefaultBtn").onclick = () => { pushUndoSnapshot("重設預設資料"); localStorage.removeItem(STORAGE_KEY); appData = buildSeedData(); saveData(); renderAll(); closeModal("syncModal"); showToast("已重設"); };
+
+    document.getElementById("openNavManageBtn").onclick = () => {
+      const hidden = new Set(appData.hiddenTabs || []);
+      document.getElementById("navManageList").innerHTML = getAllTabs().map(t => `<div class="flex items-center gap-2 bg-white rounded-xl px-3 py-2 border"><button onclick="moveTab('${t.id}',-1)" class="text-xs font-bold">↑</button><button onclick="moveTab('${t.id}',1)" class="text-xs font-bold">↓</button><input type="checkbox" ${!hidden.has(t.id) ? "checked" : ""} onchange="toggleTab('${t.id}',this.checked)" class="accent-akacha" /><span class="text-sm font-bold">${esc(t.icon)} ${esc(t.label)}</span></div>`).join("");
+      openModal("navManageModal");
+    };
+    window.moveTab = (id, d) => { pushUndoSnapshot("調整列表順序"); const o = getAllTabs().map(t => t.id), i = o.indexOf(id), j = i + d; if (i < 0 || j < 0 || j >= o.length) { undoStack.pop(); updateUndoButton(); return; } [o[i], o[j]] = [o[j], o[i]]; appData.tabOrder = o; saveData(); renderNavBar(); document.getElementById("openNavManageBtn").click(); };
+    window.toggleTab = (id, ch) => { pushUndoSnapshot("切換顯示分頁"); const s = new Set(appData.hiddenTabs || []); if (ch) s.delete(id); else s.add(id); appData.hiddenTabs = Array.from(s); saveData(); renderNavBar(); };
+
+    document.getElementById("openAddTipBtn").onclick = () => { document.getElementById("tipForm").reset(); document.getElementById("tipEditId").value = ""; uiState.tempTipPhoto = ""; openModal("tipModal"); };
+    document.getElementById("tipPhotoInput").onchange = async e => { const f = e.target.files?.[0]; if (f) { uiState.tempTipPhoto = await compressImage(f); document.getElementById("tipPhotoStatus").textContent = "已選圖"; } };
+    window.editTip = id => { const t = appData.tips.find(x => x.id === id); if (!t) return; document.getElementById("tipEditId").value = t.id; document.getElementById("tipPriority").value = t.priority; document.getElementById("tipCategory").value = t.category; document.getElementById("tipTitle").value = t.title; document.getElementById("tipContent").value = t.content; document.getElementById("tipUrl").value = t.url || ""; uiState.tempTipPhoto = t.photo || ""; openModal("tipModal"); };
+    window.delTip = id => { pushUndoSnapshot("刪除提醒"); appData.tips = appData.tips.filter(x => x.id !== id); saveData(); renderTips(); };
+    document.getElementById("tipForm").onsubmit = e => { e.preventDefault(); pushUndoSnapshot("儲存提醒"); const id = document.getElementById("tipEditId").value, p = { priority: document.getElementById("tipPriority").value, category: document.getElementById("tipCategory").value, title: document.getElementById("tipTitle").value, content: document.getElementById("tipContent").value, url: document.getElementById("tipUrl").value, photo: uiState.tempTipPhoto || "" }; if (id) { const i = appData.tips.findIndex(x => x.id === id); appData.tips[i] = { ...appData.tips[i], ...p }; } else appData.tips.unshift({ id: uid(), ...p, done: false }); saveData(); renderTips(); closeModal("tipModal"); };
+
+    document.getElementById("openAddItineraryBtn").onclick = () => { document.getElementById("itineraryForm").reset(); document.getElementById("itEditId").value = ""; document.getElementById("itDate").value = uiState.selectedDate; uiState.tempItPhoto = ""; openModal("itineraryModal"); };
+    document.getElementById("itPhotoInput").onchange = async e => { const f = e.target.files?.[0]; if (f) { uiState.tempItPhoto = await compressImage(f); document.getElementById("itPhotoStatus").textContent = "已選圖"; } };
+    window.editItinerary = id => { const i = appData.itineraries.find(x => x.id === id); if (!i) return; document.getElementById("itEditId").value = i.id; document.getElementById("itDate").value = i.date; document.getElementById("itTime").value = i.time; document.getElementById("itTransport").value = i.transport; document.getElementById("itRoute").value = i.route || ""; document.getElementById("itTitle").value = i.title; document.getElementById("itNote").value = i.note || ""; uiState.tempItPhoto = i.photo || ""; openModal("itineraryModal"); };
+    window.delItinerary = id => { pushUndoSnapshot("刪除行程"); appData.itineraries = appData.itineraries.filter(x => x.id !== id); saveData(); renderItinerary(); };
+    document.getElementById("itineraryForm").onsubmit = e => { e.preventDefault(); pushUndoSnapshot("儲存行程"); const id = document.getElementById("itEditId").value, p = { date: document.getElementById("itDate").value, time: document.getElementById("itTime").value, transport: document.getElementById("itTransport").value, route: document.getElementById("itRoute").value, title: document.getElementById("itTitle").value, note: document.getElementById("itNote").value, photo: uiState.tempItPhoto || "" }; if (id) { const idx = appData.itineraries.findIndex(x => x.id === id); appData.itineraries[idx] = { ...appData.itineraries[idx], ...p }; } else appData.itineraries.push({ id: uid(), ...p }); saveData(); renderItinerary(); closeModal("itineraryModal"); };
+
+    function renderPacking() { const total = appData.packing.length, done = appData.packing.filter(p => p.checked).length, pct = total ? Math.round(done / total * 100) : 0; document.getElementById("packingPercent").textContent = pct + "%"; document.getElementById("packingProgressBar").style.width = pct + "%"; document.getElementById("packingCountText").textContent = `已勾選 ${done} / ${total} 項`; document.getElementById("packingList").innerHTML = appData.packing.map(p => `<div class="bg-paper rounded-xl p-2.5 space-y-1.5"><div class="flex items-center gap-2"><input type="checkbox" ${p.checked ? "checked" : ""} onchange="togglePack('${p.id}',this.checked)" class="accent-matcha" /><span class="flex-1 text-sm ${p.checked ? "line-through text-inkLight" : ""}">[${esc(p.category)}] ${esc(p.name)}</span><label class="text-xs font-bold text-matcha cursor-pointer">圖<input type="file" accept="image/*" onchange="uploadPackPhoto('${p.id}',event)" class="hidden" /></label><button onclick="delPack('${p.id}')" class="text-xs text-akacha">刪</button></div>${p.photo ? `<img src="${p.photo}" onclick="openPhotoPreview('${p.photo}')" class="w-full max-h-36 object-cover rounded-xl cursor-pointer" />` : ""}</div>`).join(""); }
+    window.togglePack = (id, ch) => { pushUndoSnapshot("勾選行李"); const p = appData.packing.find(x => x.id === id); if (p) { p.checked = ch; saveData(); renderPacking(); } };
+    window.uploadPackPhoto = async (id, e) => { const f = e.target.files?.[0]; if (!f) return; pushUndoSnapshot("上傳行李照"); const p = appData.packing.find(x => x.id === id); if (p) { p.photo = await compressImage(f); saveData(); renderPacking(); } };
+    window.delPack = id => { pushUndoSnapshot("刪除行李"); appData.packing = appData.packing.filter(x => x.id !== id); saveData(); renderPacking(); };
+    document.getElementById("packPhotoInput").onchange = async e => { const f = e.target.files?.[0]; if (f) { uiState.tempPackPhoto = await compressImage(f); document.getElementById("packPhotoStatus").textContent = "已附圖"; } };
+    document.getElementById("packingForm").onsubmit = e => { e.preventDefault(); pushUndoSnapshot("新增行李"); appData.packing.push({ id: uid(), category: document.getElementById("packCategory").value, name: document.getElementById("packItemInput").value, checked: false, photo: uiState.tempPackPhoto || "" }); e.target.reset(); uiState.tempPackPhoto = ""; document.getElementById("packPhotoStatus").textContent = "附圖"; saveData(); renderPacking(); };
+
+    function renderFoods() { document.getElementById("foodProgressText").textContent = `已吃 ${appData.foods.filter(f => f.eaten).length} / ${appData.foods.length} 家`; document.getElementById("foodList").innerHTML = appData.foods.map(f => `<div class="bg-cream rounded-3xl p-4 border border-akacha/15 space-y-2"><div class="flex justify-between"><div><button onclick="toggleFood('${f.id}')" class="px-2 py-0.5 rounded-full text-xs font-bold mr-1 ${f.eaten ? "bg-matcha text-white" : "bg-mustard/25"}">${f.eaten ? "✅ 已吃" : "😋 想吃"}</button><span class="font-cute font-bold">${esc(f.name)}</span><div class="text-xs text-inkLight mt-1">${esc(f.note || "")}</div>${f.url ? `<a href="${esc(f.url)}" target="_blank" rel="noopener" class="text-xs font-bold text-indigoJp underline">連結 ↗</a>` : ""}</div><button onclick="delFood('${f.id}')" class="text-xs text-akacha">刪</button></div>${f.photo ? `<img src="${f.photo}" onclick="openPhotoPreview('${f.photo}')" class="w-full max-h-40 object-cover rounded-2xl cursor-pointer" />` : ""}</div>`).join(""); }
+    window.toggleFood = id => { pushUndoSnapshot("更新美食狀態"); const f = appData.foods.find(x => x.id === id); if (f) { f.eaten = !f.eaten; saveData(); renderFoods(); } };
+    window.delFood = id => { pushUndoSnapshot("刪除美食"); appData.foods = appData.foods.filter(x => x.id !== id); saveData(); renderFoods(); };
+    document.getElementById("openAddFoodBtn").onclick = () => { document.getElementById("foodForm").reset(); uiState.tempFoodPhoto = ""; openModal("foodModal"); };
+    document.getElementById("foodPhotoInput").onchange = async e => { const f = e.target.files?.[0]; if (f) { uiState.tempFoodPhoto = await compressImage(f); document.getElementById("foodPhotoStatus").textContent = "已選圖"; } };
+    document.getElementById("foodForm").onsubmit = e => { e.preventDefault(); pushUndoSnapshot("新增美食"); appData.foods.unshift({ id: uid(), name: document.getElementById("foodName").value, date: document.getElementById("foodDate").value, area: document.getElementById("foodArea").value, note: document.getElementById("foodNote").value, url: document.getElementById("foodUrl").value, eaten: false, photo: uiState.tempFoodPhoto || "" }); saveData(); renderFoods(); closeModal("foodModal"); };
+
+    function renderExpenses() { let jpy = 0, twd = 0; const r = Number(appData.exchangeRate || 0.204); appData.expenses.forEach(e => e.currency === "JPY" ? jpy += Number(e.amount || 0) : twd += Number(e.amount || 0)); document.getElementById("expenseTotals").textContent = `總計：¥ ${jpy.toLocaleString()} + NT$ ${twd.toLocaleString()}（約合 NT$ ${Math.round(jpy * r + twd).toLocaleString()}）`; document.getElementById("expenseList").innerHTML = appData.expenses.map(e => `<div class="bg-paper rounded-xl p-2.5 space-y-1.5"><div class="flex justify-between text-sm"><span>[${esc(e.date)}] ${esc(e.item)}</span><div class="flex items-center gap-2"><b>${e.currency === "JPY" ? "¥" : "NT$"} ${Number(e.amount).toLocaleString()}</b><label class="text-xs font-bold text-matcha cursor-pointer">圖<input type="file" accept="image/*" onchange="uploadExpPhoto('${e.id}',event)" class="hidden" /></label><button onclick="delExp('${e.id}')" class="text-xs text-akacha">刪</button></div></div>${e.photo ? `<img src="${e.photo}" onclick="openPhotoPreview('${e.photo}')" class="w-full max-h-36 object-cover rounded-xl cursor-pointer" />` : ""}</div>`).join(""); }
+    window.uploadExpPhoto = async (id, e) => { const f = e.target.files?.[0]; if (!f) return; pushUndoSnapshot("上傳收據照"); const ex = appData.expenses.find(x => x.id === id); if (ex) { ex.photo = await compressImage(f); saveData(); renderExpenses(); } };
+    window.delExp = id => { pushUndoSnapshot("刪除記帳"); appData.expenses = appData.expenses.filter(x => x.id !== id); saveData(); renderExpenses(); };
+    document.getElementById("expPhotoInput").onchange = async e => { const f = e.target.files?.[0]; if (f) { uiState.tempExpPhoto = await compressImage(f); document.getElementById("expPhotoStatus").textContent = "已選圖"; } };
+    document.getElementById("expenseForm").onsubmit = e => { e.preventDefault(); pushUndoSnapshot("新增記帳"); appData.expenses.unshift({ id: uid(), date: document.getElementById("expDate").value, item: document.getElementById("expItem").value, amount: Number(document.getElementById("expAmount").value || 0), currency: document.getElementById("expCurrency").value, photo: uiState.tempExpPhoto || "" }); e.target.reset(); uiState.tempExpPhoto = ""; document.getElementById("expPhotoStatus").textContent = "上傳收據／商品照"; saveData(); renderExpenses(); };
+
+    function renderSteps() { const goal = Number(appData.stepGoal || 12000); document.getElementById("stepGoalInput").value = goal; let total = 0; document.getElementById("stepsList").innerHTML = DATES.map(d => { const v = Number(appData.stepsByDate[d] || 0); total += v; return `<div class="flex justify-between items-center bg-paper rounded-xl px-3 py-2 text-sm"><span>${DAY_META[d].dayNum}（${d}）</span><input type="number" value="${v}" onchange="setSteps('${d}',this.value)" class="w-24 rounded border bg-white px-2 py-1 text-right font-bold" /></div>`; }).join(""); document.getElementById("stepsTotal").textContent = total.toLocaleString(); document.getElementById("stepsAvg").textContent = Math.round(total / 8).toLocaleString(); document.getElementById("stepsKm").textContent = (total * 0.00072).toFixed(1) + " km"; }
+    window.setSteps = (d, v) => { pushUndoSnapshot("修改步數"); appData.stepsByDate[d] = Math.max(0, Number(v || 0)); saveData(); renderSteps(); };
+    document.getElementById("stepGoalInput").onchange = e => { pushUndoSnapshot("修改步數目標"); appData.stepGoal = Math.max(1000, Number(e.target.value || 12000)); saveData(); renderSteps(); };
+
+    function renderTaxCalc() { const g = Math.max(0, Number(document.getElementById("taxInputJpy").value || 0)); const r = Math.max(1, Number(document.getElementById("taxRateInput").value || 10)) / 100; const b = Math.round(g / (1 + r)); document.getElementById("taxBaseJpy").textContent = "¥ " + b.toLocaleString(); document.getElementById("taxRefundJpy").textContent = "¥ " + Math.max(0, g - b).toLocaleString(); }
+    document.getElementById("taxInputJpy").oninput = renderTaxCalc; document.getElementById("taxRateInput").oninput = renderTaxCalc;
+
+    function renderCheckins() { document.getElementById("checkinGrid").innerHTML = appData.checkins.map(c => `<div class="polaroid"><div class="h-36 rounded-xl bg-paperDark flex items-center justify-center overflow-hidden mb-2">${c.photo ? `<img src="${c.photo}" onclick="openPhotoPreview('${c.photo}')" class="w-full h-full object-cover cursor-pointer" />` : "🗻"}</div><div class="font-cute font-bold">${esc(c.title)}</div><div class="text-xs text-inkLight">${esc(c.note || "")}</div></div>`).join(""); }
+    document.getElementById("openAddCheckinBtn").onclick = () => { document.getElementById("checkinForm").reset(); uiState.tempCheckinPhoto = ""; openModal("checkinModal"); };
+    document.getElementById("ckPhotoInput").onchange = async e => { const f = e.target.files?.[0]; if (f) uiState.tempCheckinPhoto = await compressImage(f); };
+    document.getElementById("checkinForm").onsubmit = e => { e.preventDefault(); pushUndoSnapshot("新增打卡點"); appData.checkins.unshift({ id: uid(), title: document.getElementById("ckTitle").value, note: document.getElementById("ckNote").value, photo: uiState.tempCheckinPhoto, checkedIn: false }); saveData(); renderCheckins(); closeModal("checkinModal"); };
+
+    function renderAll() {
+      renderMetaAndFlight();
+      renderCustomFeatures();
+      renderTransit();
+      renderItinerary();
+      renderTips();
+      renderPacking();
+      renderFoods();
+      renderExpenses();
+      renderSteps();
+      renderTaxCalc();
+      renderCheckins();
+      renderNavBar();
+      switchTab(uiState.activeTab);
+      updateUndoButton();
+    }
+    renderAll();
+  </script>
+</body>
+</html>
